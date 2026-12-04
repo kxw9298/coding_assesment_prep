@@ -4,22 +4,22 @@
 
 - 🔴 **Must know**: asked often, and unlocks many problems. Write it from memory in under 5 minutes.
 - 🟡 **Important**: common. Know the technique and solve one problem.
-- 🟢 **Rarely asked**: skip unless you're ahead. `practice.py` hides these by default.
+- 🟢 **Rarely asked**: skip unless you're ahead. `practice/run.py` hides these by default.
 - **Out of scope:** segment and Fenwick trees, KMP, bitmask DP, A\*. They're rarely asked at senior infra level.
 
-**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Topics are ordered by priority. To practice, use [`practice.py`](practice.py): it has one problem per template, with tests.
+**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Topics are ordered by priority. To practice, use the [`practice/`](practice/) folder: one file per template, with tests, grouped by topic (`01_arrays_hashing/`, …) and priority (`1_must_know/`, `2_important/`, `3_rarely_asked/`). Run a single file directly, or use `practice/run.py` to run many at once.
 
 **Brush-up plan (under a week):**
 
 | Day | Topics | Run |
 |---|---|---|
-| 1 | Arrays & Hashing, Two Pointers, Sliding Window | `python practice.py --day 1` |
-| 2 | Binary Search, Linked List (incl. LRU), Stack | `python practice.py --day 2` |
-| 3 | Trees (DFS), BFS | `python practice.py --day 3` |
-| 4 | Graphs, Heap, Intervals | `python practice.py --day 4` |
-| 5 | Backtracking, Dynamic Programming | `python practice.py --day 5` |
-| 6 | Prefix Sum, Greedy, Trie, Matrices, Bits | `python practice.py --day 6` |
-| 7 | `git checkout practice.py`, then redo every 🔴 problem, timed | `python practice.py --must` |
+| 1 | Arrays & Hashing, Two Pointers, Sliding Window | `python practice/run.py --day 1` |
+| 2 | Binary Search, Linked List (incl. LRU), Stack | `python practice/run.py --day 2` |
+| 3 | Trees (DFS), BFS | `python practice/run.py --day 3` |
+| 4 | Graphs, Heap, Intervals | `python practice/run.py --day 4` |
+| 5 | Backtracking, Dynamic Programming | `python practice/run.py --day 5` |
+| 6 | Prefix Sum, Greedy, Trie, Matrices, Bits | `python practice/run.py --day 6` |
+| 7 | `git checkout practice/`, then redo every 🔴 problem, timed | `python practice/run.py --must` |
 
 Each day: reread that day's templates here (about 15 minutes), then solve the 🔴 problems (required) and the 🟡 problems (if time). 🟢 problems are hidden by default.
 
@@ -36,7 +36,9 @@ Each day: reread that day's templates here (about 15 minutes), then solve the �
 - 🟡 Set membership, counting only from the start of a run (Longest Consecutive)
 - 🟡 Prefix and suffix products (Product of Array Except Self)
 
-**Practice (in order):** Two Sum → Valid Anagram → Group Anagrams → Top K Frequent Elements → Product of Array Except Self → Longest Consecutive Sequence
+**Practice:**
+- 🔴 Two Sum → Valid Anagram → Group Anagrams → Top K Frequent Elements
+- 🟡 Product of Array Except Self → Longest Consecutive Sequence
 
 **Recognize:** "find a pair", "count", "group", "seen before?", or anything that needs an O(1) lookup.
 ```python
@@ -85,7 +87,10 @@ for i in range(len(nums) - 1, -1, -1):
 - 🟡 Container With Most Water: always move the **shorter** side
 - 🟢 Write pointer (Move Zeroes), Dutch flag (Sort Colors)
 
-**Practice (in order):** Valid Palindrome → Two Sum II → 3Sum → Container With Most Water → Move Zeroes → Sort Colors → 🟢 Trapping Rain Water
+**Practice:**
+- 🔴 Valid Palindrome → Two Sum II → 3Sum
+- 🟡 Container With Most Water
+- 🟢 Move Zeroes → Sort Colors → Trapping Rain Water
 
 **Recognize:** the array is sorted (or sorting is allowed), and you're looking for pairs or triplets.
 ```python
@@ -126,7 +131,9 @@ for i in range(len(nums) - 2):
 - 🟡 Shortest valid window: shrink **while valid**, record **inside** the loop
 - 🟡 "Replace at most k" check: `(end - start + 1) - max_freq > k` means the window is invalid
 
-**Practice (in order):** Best Time to Buy and Sell Stock → Longest Substring Without Repeating Characters → Longest Repeating Character Replacement → Permutation in String → Minimum Window Substring
+**Practice:**
+- 🔴 Best Time to Buy and Sell Stock → Longest Substring Without Repeating Characters → Permutation in String
+- 🟡 Longest Repeating Character Replacement → Minimum Window Substring
 
 **Recognize:** a **contiguous** subarray or substring, and "longest/shortest/max with some condition".
 ```python
@@ -171,7 +178,10 @@ for end in range(len(s)):
 - 🟢 Time-based lookup (Time Based Key-Value Store): `bisect_right(times, t) - 1` is the latest entry at or before t
 - 🟢 `bisect.bisect_left(nums, x)` for the first index with value ≥ x
 
-**Practice (in order):** Binary Search → Search a 2D Matrix → Koko Eating Bananas → Find Minimum in Rotated Sorted Array → Search in Rotated Sorted Array → 🟡 Capacity to Ship Packages → 🟢 Time Based Key-Value Store
+**Practice:**
+- 🔴 Binary Search → Koko Eating Bananas
+- 🟡 Search a 2D Matrix → Find Minimum in Rotated Sorted Array → Search in Rotated Sorted Array → Capacity to Ship Packages
+- 🟢 Time Based Key-Value Store
 
 **Recognize:** sorted input, **or** "find the minimum/maximum X such that…" where the answer is monotonic.
 ```python
@@ -220,7 +230,9 @@ while l <= r:
 - 🟡 Remove Nth From End: move `fast` n steps ahead, then move both
 - 🟡 Reorder List = find the middle + reverse the second half + merge the two halves
 
-**Practice (in order):** Reverse Linked List → Merge Two Sorted Lists → Linked List Cycle → Remove Nth Node From End → Reorder List → LRU Cache → 🟡 Merge K Sorted Lists
+**Practice:**
+- 🔴 Reverse Linked List → Merge Two Sorted Lists → Linked List Cycle → LRU Cache
+- 🟡 Remove Nth Node From End → Reorder List → Merge K Sorted Lists
 
 **Recognize:** any linked-list problem. Most of them combine these building blocks.
 ```python
@@ -313,7 +325,10 @@ class LRUCache:
 - 🟡 Max Path Sum: the global-variable template with `max(0, child)` to drop negative branches
 - 🟢 Serialize: pre-order traversal with `"#"` for null
 
-**Practice (in order):** Maximum Depth → Invert Binary Tree → Same Tree → Diameter of Binary Tree → Balanced Binary Tree → Count Good Nodes → Path Sum II → Validate BST → Kth Smallest in BST → LCA of a BST → 🟡 Binary Tree Maximum Path Sum → 🟢 Serialize and Deserialize
+**Practice:**
+- 🔴 Maximum Depth → Invert Binary Tree → Same Tree → Diameter of Binary Tree → Count Good Nodes
+- 🟡 Balanced Binary Tree → Path Sum II → Validate BST → Kth Smallest in BST → LCA of a BST → Binary Tree Maximum Path Sum
+- 🟢 Serialize and Deserialize
 
 **Recognize:** most binary tree questions. First decide what each call **returns** and what gets **passed down**.
 ```python
@@ -358,7 +373,10 @@ def inorder(node):
 - 🟡 Level-order variants: right side view = the last node of each level; zigzag = reverse every other level
 - 🟢 Graph BFS shortest path from a single start (Word Ladder): neighbors = change one letter at a time (`w[:i] + ch + w[i+1:]`) and check a set
 
-**Practice (in order):** Level Order Traversal → Right Side View → Zigzag Level Order → Rotting Oranges → 01-Matrix → 🟢 Word Ladder → 🟢 Minimum Knight Moves
+**Practice:**
+- 🔴 Level Order Traversal → Rotting Oranges
+- 🟡 Right Side View → Zigzag Level Order → 01-Matrix
+- 🟢 Word Ladder → Minimum Knight Moves
 
 **Recognize:** "level by level", or the **shortest path / minimum steps** in an unweighted graph or grid.
 ```python
@@ -405,7 +423,9 @@ return -1
 - 🟡 Dijkstra (weighted shortest path)
 - 🟢 Directed cycle via DFS with a `visiting` set; Bellman-Ford (K stops)
 
-**Practice (in order):** Number of Islands → Max Area of Island → Clone Graph → Course Schedule → Course Schedule II → Pacific Atlantic Water Flow → Surrounded Regions → Number of Connected Components → Graph Valid Tree → Redundant Connection → 🟡 Network Delay Time
+**Practice:**
+- 🔴 Number of Islands → Max Area of Island → Number of Connected Components → Course Schedule → Course Schedule II
+- 🟡 Clone Graph → Pacific Atlantic Water Flow → Surrounded Regions → Graph Valid Tree → Redundant Connection → Network Delay Time
 
 **Recognize:** nodes plus edges, a grid of cells, "connected", "islands", "dependencies", "order".
 ```python
@@ -496,7 +516,9 @@ while heap:
 - 🟡 Task Scheduler: count frequencies, then use the formula or a max-heap
 - 🟢 Quickselect: O(n) on average for the k-th largest
 
-**Practice (in order):** Kth Largest Element in a Stream → Last Stone Weight → K Closest Points to Origin → Kth Largest Element in an Array → Task Scheduler → Merge K Sorted Lists → Find Median from Data Stream
+**Practice:**
+- 🔴 Kth Largest Element in an Array → K Closest Points to Origin
+- 🟡 Kth Largest Element in a Stream → Last Stone Weight → Task Scheduler → Merge K Sorted Lists → Find Median from Data Stream
 
 **Recognize:** "top k", "k-th largest/smallest", "k closest", "merge k sorted", "schedule".
 ```python
@@ -539,7 +561,9 @@ return max(len(tasks), (maxf - 1) * (n + 1) + n_max)
 - 🟡 Non-overlapping: sort by **end**, keep each interval whose `start >= last_end`
 - 🟡 Insert Interval: before the new one → overlapping (merge into it) → after
 
-**Practice (in order):** Meeting Rooms → Merge Intervals → Insert Interval → Non-overlapping Intervals → Meeting Rooms II
+**Practice:**
+- 🔴 Meeting Rooms → Merge Intervals → Meeting Rooms II
+- 🟡 Insert Interval → Non-overlapping Intervals
 
 **Recognize:** pairs of `[start, end]` with merge, overlap, rooms, or remove.
 ```python
@@ -577,7 +601,10 @@ return len(intervals) - kept
 - 🟡 Nested decode: push `(previous_string, repeat_count)` on `[`, pop on `]`
 - 🟢 Monotonic deque (Sliding Window Maximum)
 
-**Practice (in order):** Valid Parentheses → Min Stack → Daily Temperatures → Decode String → 🟢 Evaluate Reverse Polish Notation → 🟢 Largest Rectangle in Histogram
+**Practice:**
+- 🔴 Valid Parentheses
+- 🟡 Min Stack → Daily Temperatures → Decode String
+- 🟢 Evaluate Reverse Polish Notation → Largest Rectangle in Histogram
 
 **Recognize:** matching pairs, nesting, "undo", "next greater/smaller".
 ```python
@@ -619,7 +646,10 @@ return cur
 - 🟡 Grid backtracking (Word Search): mark the cell, recurse, unmark it
 - 🟡 Build with counts (Generate Parentheses): add `(` while `open < n`, add `)` while `close < open`
 
-**Practice (in order):** Subsets → Combination Sum → Permutations → Letter Combinations of a Phone Number → Generate Parentheses → Word Search → 🟢 Subsets II → 🟢 Combination Sum II → 🟢 Palindrome Partitioning → 🟢 N-Queens
+**Practice:**
+- 🔴 Subsets → Combination Sum
+- 🟡 Permutations → Letter Combinations of a Phone Number → Generate Parentheses → Word Search
+- 🟢 Subsets II → Combination Sum II → Palindrome Partitioning → N-Queens
 
 **Recognize:** "generate all" subsets, combinations, permutations, or paths.
 ```python
@@ -660,7 +690,10 @@ def backtrack(path):
 - 🟡 Two strings `dp[i][j]` (LCS) and grids (Unique Paths)
 - 🟢 Edit Distance, Maximal Square, LIS in O(n log n)
 
-**Practice (in order):** Climbing Stairs → House Robber → House Robber II → Decode Ways → Coin Change → Word Break → Longest Increasing Subsequence → Partition Equal Subset Sum → Unique Paths → Longest Common Subsequence → 🟢 Edit Distance
+**Practice:**
+- 🔴 Climbing Stairs → House Robber → Decode Ways
+- 🟡 House Robber II → Coin Change → Word Break → Longest Increasing Subsequence → Partition Equal Subset Sum → Unique Paths → Longest Common Subsequence
+- 🟢 Edit Distance
 
 **Recognize:** "number of ways", or the min/max over a series of choices, where subproblems repeat.
 ```python
@@ -717,7 +750,9 @@ for i in range(1, len(a) + 1):
 - 🟡 Prefix sum + a hashmap of counts (Subarray Sum Equals K)
 - 🟢 Prefix remainder (Continuous Subarray Sum): map `prefix % k` to its **first** index; the same remainder again, 2+ positions later, means a multiple of k
 
-**Practice (in order):** Range Sum Query → Subarray Sum Equals K → 🟢 Continuous Subarray Sum
+**Practice:**
+- 🟡 Range Sum Query → Subarray Sum Equals K
+- 🟢 Continuous Subarray Sum
 
 **Recognize:** range sums, or "subarray sum equals k".
 ```python
@@ -741,7 +776,9 @@ for x in nums:
 - 🟢 Last occurrence (Partition Labels): record each character's last index, extend `end`, and cut when `i == end`
 - 🟢 Gas Station: if the total is < 0 there's no answer; otherwise restart from `i + 1` whenever the tank goes negative
 
-**Practice (in order):** Maximum Subarray → Jump Game → 🟢 Jump Game II → 🟢 Gas Station → 🟢 Partition Labels
+**Practice:**
+- 🟡 Maximum Subarray → Jump Game
+- 🟢 Jump Game II → Gas Station → Partition Labels
 
 ```python
 # Kadane
@@ -772,7 +809,9 @@ return jumps
 - 🟡 Insert, search, and starts-with by walking `children`
 - 🟢 Wildcard search: DFS over all children at a `.`
 
-**Practice (in order):** Implement Trie → Design Add and Search Words → 🟢 Word Search II
+**Practice:**
+- 🟡 Implement Trie
+- 🟢 Design Add and Search Words → Word Search II
 
 ```python
 class TrieNode:
@@ -800,7 +839,9 @@ def search(root, word, prefix=False):
 - 🟡 Spiral: walk top row → right column → bottom row → left column, shrinking the bounds after each side
 - 🟢 Set Matrix Zeroes: use the first row and first column as markers, for O(1) space
 
-**Practice (in order):** Rotate Image → Spiral Matrix → Set Matrix Zeroes
+**Practice:**
+- 🟡 Rotate Image → Spiral Matrix
+- 🟢 Set Matrix Zeroes
 
 ```python
 # rotate in place
@@ -817,4 +858,5 @@ for row in m: row.reverse()
 
 **Memorize:** `x ^ x = 0`, so XOR-ing every number leaves the one that appears once. `n & (n - 1)` clears the lowest set bit.
 
-**Practice:** Single Number → Number of 1 Bits → Counting Bits → Missing Number
+**Practice:**
+- 🟢 Single Number → Number of 1 Bits → Counting Bits → Missing Number
