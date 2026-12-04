@@ -2,6 +2,9 @@
 Coding interview practice: one problem per template in dsa-templates.md, with tests.
 
 GOAL: brush up in under a week.
+GUIDELINE: master the popular, fundamental templates; don't spend time on what's rarely asked.
+  🔴 must know (asked often)  ·  🟡 common, solve once  ·  🟢 rarely asked, hidden unless you pass --all
+
   Day 1  Arrays & Hashing, Two Pointers, Sliding Window      python practice.py --day 1
   Day 2  Binary Search, Linked List (incl. LRU), Stack       python practice.py --day 2
   Day 3  Trees (DFS), BFS                                    python practice.py --day 3
@@ -10,7 +13,7 @@ GOAL: brush up in under a week.
   Day 6  Prefix Sum, Greedy, Trie, Matrices, Bits            python practice.py --day 6
   Day 7  Reset the file, then redo every 🔴 problem, timed   python practice.py --must
 
-Each day: do the 🔴 problems first (required), then the 🟡 ones (if time). Skip 🟢 unless ahead.
+Each day: do the 🔴 problems first (required), then the 🟡 ones (if time).
 Time box: 🔴 15 min, 🟡 25 min. If stuck, read the template in dsa-templates.md, then retry
 from a blank function.
 
@@ -20,6 +23,7 @@ HOW TO USE
        python practice.py                  # everything
        python practice.py --day 2          # one day of the plan
        python practice.py --must           # only 🔴
+       python practice.py --all            # include the 🟢 rarely-asked extras
        python practice.py lru two_sum      # filter by problem or topic name
   3. Reset to blank stubs when you want to practice again:
        git checkout practice.py
@@ -407,7 +411,7 @@ def test_search_matrix(f):
                   C([[1, 3]], 3, out=True), C([[1], [3]], 2, out=False)])
 
 
-@problem(4, "🟡", "bisect on timestamps")
+@problem(4, "🟢", "bisect on timestamps")
 class TimeMap:
     """LC 981 · set(key, value, t) with increasing t; get(key, t) = the value with the largest time ≤ t, or ""."""
     def __init__(self):
@@ -567,7 +571,7 @@ def test_MinStack(cls):
             "MinStack with a duplicate minimum")
 
 
-@problem(11, "🟡", "operand stack")
+@problem(11, "🟢", "operand stack")
 def eval_rpn(tokens: List[str]) -> int:
     """LC 150 · Evaluate Reverse Polish Notation with + - * /. Division truncates toward zero."""
     raise NotImplementedError
@@ -747,7 +751,7 @@ def test_right_side_view(f):
                C([1, 2], out=[1, 2]), C([1, 2, 3, 4], out=[1, 3, 4])], name="right_side_view")
 
 
-@problem(7, "🟡", "BFS shortest path in a graph")
+@problem(7, "🟢", "BFS shortest path in a graph")
 def ladder_length(begin: str, end: str, word_list: List[str]) -> int:
     """LC 127 · The number of words in the shortest transformation (one letter at a time), or 0."""
     raise NotImplementedError
@@ -1002,7 +1006,7 @@ def test_permutations(f):
                   C([0, 1], out=[[0, 1], [1, 0]]), C([1], out=[[1]])], unordered)
 
 
-@problem(12, "🟡", "sort + skip duplicates")
+@problem(12, "🟢", "sort + skip duplicates")
 def subsets_with_dup(nums: List[int]) -> List[List[int]]:
     """LC 90 · Every subset when the input may contain duplicates. No duplicate subsets."""
     raise NotImplementedError
@@ -1154,7 +1158,7 @@ def test_subarray_sum(f):
                   C([3, 4, 7, 2, -3, 1, 4, 2], 7, out=4), C([1], 0, out=0)])
 
 
-@problem(14, "🟡", "prefix % k → first index")
+@problem(14, "🟢", "prefix % k → first index")
 def check_subarray_sum(nums: List[int], k: int) -> bool:
     """LC 523 · Is there a subarray of length ≥ 2 whose sum is a multiple of k (0 counts)?"""
     raise NotImplementedError
@@ -1187,7 +1191,7 @@ def test_can_jump(f):
                   C([2, 0, 0], out=True), C([1, 0, 1], out=False)])
 
 
-@problem(15, "🟡", "BFS-like levels of reach")
+@problem(15, "🟢", "BFS-like levels of reach")
 def jump(nums: List[int]) -> int:
     """LC 45 · The minimum number of jumps to reach the last index (it's always reachable)."""
     raise NotImplementedError
@@ -1196,7 +1200,7 @@ def test_jump(f):
     run_cases(f, [C([2, 3, 1, 1, 4], out=2), C([2, 3, 0, 1, 4], out=2), C([0], out=0), C([1, 2, 3], out=2)])
 
 
-@problem(15, "🟡", "last occurrence, cut at end")
+@problem(15, "🟢", "last occurrence, cut at end")
 def partition_labels(s: str) -> List[int]:
     """LC 763 · Split s into as many parts as possible so each letter appears in only one part. Return the sizes."""
     raise NotImplementedError
@@ -1331,10 +1335,12 @@ def main(argv):
         day = int(argv[i + 1])
         argv = argv[:i] + argv[i + 2:]
     must = "--must" in argv
+    show_all = "--all" in argv
     filters = [a.lower() for a in argv if not a.startswith("--")]
 
     counts = {"✅": 0, "❌": 0, "⬜": 0, "💥": 0}
     current_topic = None
+    hidden = 0
     for topic, priority, template, name in REGISTRY:
         topic_name, topic_day = TOPICS[topic]
         if must and priority != "🔴":
@@ -1344,6 +1350,9 @@ def main(argv):
         if day == 7 and priority != "🔴":
             continue
         if filters and not any(f in name.lower() or f in topic_name.lower() for f in filters):
+            continue
+        if priority == "🟢" and not show_all and not filters:
+            hidden += 1
             continue
         if topic != current_topic:
             print(f"\n{topic}. {topic_name} (Day {topic_day})")
@@ -1366,7 +1375,8 @@ def main(argv):
             print(f"        {detail[:300]}")
 
     total = sum(counts.values())
-    print(f"\n{counts['✅']}/{total} passed · {counts['❌']} failed · {counts['💥']} crashed · {counts['⬜']} not started")
+    print(f"\n{counts['✅']}/{total} passed · {counts['❌']} failed · {counts['💥']} crashed · {counts['⬜']} not started"
+          + (f" · {hidden} 🟢 hidden (--all to show)" if hidden else ""))
 
 
 if __name__ == "__main__":
