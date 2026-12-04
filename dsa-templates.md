@@ -162,6 +162,8 @@ for end in range(len(s)):
 - 🔴 Exact target: `while l <= r`, then `l = m + 1` or `r = m - 1`
 - 🔴 Search on the answer: `while l < r`, `r = m` if feasible, else `l = m + 1`, return `l`
 - 🟡 Rotated array: one half is always sorted
+- 🟡 2D matrix (rows sorted, each row starts after the previous ends): treat it as one sorted array, `r, c = divmod(m, cols)`
+- 🟡 Time-based lookup (Time Based Key-Value Store): `bisect_right(times, t) - 1` is the latest entry at or before t
 - 🟢 `bisect.bisect_left(nums, x)` for the first index with value ≥ x
 
 **Practice (in order):** Binary Search → Search a 2D Matrix → Koko Eating Bananas → Find Minimum in Rotated Sorted Array → Search in Rotated Sorted Array → 🟡 Capacity to Ship Packages → 🟡 Time Based Key-Value Store
@@ -302,6 +304,7 @@ class LRUCache:
 - 🔴 **Pass values down**: the node needs path information (max so far, remaining sum)
 - 🔴 **Global variable**: return one thing, accumulate another (Diameter, Tilt)
 - 🟡 BST: in-order traversal is sorted; `(low, high)` bounds; LCA by comparing values
+- 🟡 Balanced Binary Tree: return the height, or -1 to mean "unbalanced" so every parent stops early
 - 🟡 Max Path Sum: the global-variable template with `max(0, child)` to drop negative branches
 - 🟢 Serialize: pre-order traversal with `"#"` for null
 
@@ -347,7 +350,8 @@ def inorder(node):
 **Memorize:**
 - 🔴 Tree level order: `for _ in range(len(q))` processes exactly one level
 - 🔴 Grid multi-source BFS with a step count (Rotting Oranges, 01-Matrix)
-- 🟡 Graph BFS shortest path from a single start (Word Ladder)
+- 🟡 Level-order variants: right side view = the last node of each level; zigzag = reverse every other level
+- 🟡 Graph BFS shortest path from a single start (Word Ladder): neighbors = change one letter at a time (`w[:i] + ch + w[i+1:]`) and check a set
 
 **Practice (in order):** Level Order Traversal → Right Side View → Zigzag Level Order → Rotting Oranges → 01-Matrix → 🟡 Word Ladder → 🟢 Minimum Knight Moves
 
@@ -564,6 +568,7 @@ return len(intervals) - kept
 - 🔴 Matching pairs (Valid Parentheses)
 - 🟡 Monotonic stack: store **indices**, pop while the current value beats the top
 - 🟡 Min Stack: push `(val, current_min)` pairs
+- 🟡 Operand stack (Evaluate Reverse Polish Notation): pop `b`, then `a`; divide with `int(a / b)`, which truncates toward zero (`//` floors negatives)
 - 🟡 Nested decode: push `(previous_string, repeat_count)` on `[`, pop on `]`
 - 🟢 Monotonic deque (Sliding Window Maximum)
 
@@ -607,6 +612,7 @@ return cur
 - 🟡 Permutations: loop over every index with a `used[i]` flag
 - 🟡 Duplicates in the input: sort, then `if i > start and nums[i] == nums[i-1]: continue`
 - 🟡 Grid backtracking (Word Search): mark the cell, recurse, unmark it
+- 🟡 Build with counts (Generate Parentheses): add `(` while `open < n`, add `)` while `close < open`
 
 **Practice (in order):** Subsets → Combination Sum → Permutations → Subsets II → Combination Sum II → Letter Combinations of a Phone Number → Generate Parentheses → Word Search → 🟢 Palindrome Partitioning → 🟢 N-Queens
 
@@ -704,6 +710,7 @@ for i in range(1, len(a) + 1):
 **Memorize:**
 - 🟡 Prefix array: `sum(i..j) = prefix[j+1] - prefix[i]`
 - 🟡 Prefix sum + a hashmap of counts (Subarray Sum Equals K)
+- 🟡 Prefix remainder (Continuous Subarray Sum): map `prefix % k` to its **first** index; the same remainder again, 2+ positions later, means a multiple of k
 
 **Practice (in order):** Range Sum Query → Subarray Sum Equals K → Continuous Subarray Sum
 
@@ -725,6 +732,7 @@ for x in nums:
 **Memorize:**
 - 🟡 Kadane (Maximum Subarray)
 - 🟡 Farthest reach (Jump Game); level-by-level jumps (Jump Game II)
+- 🟡 Last occurrence (Partition Labels): record each character's last index, extend `end`, and cut when `i == end`
 - 🟢 Gas Station: if the total is < 0 there's no answer; otherwise restart from `i + 1` whenever the tank goes negative
 
 **Practice (in order):** Maximum Subarray → Jump Game → Jump Game II → Gas Station → Partition Labels

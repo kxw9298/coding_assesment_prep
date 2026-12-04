@@ -396,6 +396,35 @@ def test_find_min_rotated(f):
                   C([2, 1], out=1), C([1], out=1)])
 
 
+@problem(4, "🟡", "2D → 1D index (divmod)")
+def search_matrix(matrix: List[List[int]], target: int) -> bool:
+    """LC 74 · Rows are sorted and each row starts after the previous one ends. Is target present? O(log(m·n))."""
+    raise NotImplementedError
+
+def test_search_matrix(f):
+    m = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]]
+    run_cases(f, [C(m, 3, out=True), C(m, 13, out=False), C(m, 60, out=True), C([[1]], 1, out=True),
+                  C([[1, 3]], 3, out=True), C([[1], [3]], 2, out=False)])
+
+
+@problem(4, "🟡", "bisect on timestamps")
+class TimeMap:
+    """LC 981 · set(key, value, t) with increasing t; get(key, t) = the value with the largest time ≤ t, or ""."""
+    def __init__(self):
+        pass
+
+    def set(self, key: str, value: str, timestamp: int) -> None:
+        raise NotImplementedError
+
+    def get(self, key: str, timestamp: int) -> str:
+        raise NotImplementedError
+
+def test_TimeMap(cls):
+    run_ops(cls(), [("set", ("foo", "bar", 1), None), ("get", ("foo", 1), "bar"), ("get", ("foo", 3), "bar"),
+                    ("set", ("foo", "bar2", 4), None), ("get", ("foo", 4), "bar2"), ("get", ("foo", 5), "bar2"),
+                    ("get", ("foo", 0), ""), ("get", ("missing", 1), "")], "TimeMap")
+
+
 @problem(4, "🟢", "lower bound (bisect_left)")
 def search_insert(nums: List[int], target: int) -> int:
     """LC 35 · The index of target, or where it would be inserted to keep the array sorted."""
@@ -538,6 +567,17 @@ def test_MinStack(cls):
             "MinStack with a duplicate minimum")
 
 
+@problem(11, "🟡", "operand stack")
+def eval_rpn(tokens: List[str]) -> int:
+    """LC 150 · Evaluate Reverse Polish Notation with + - * /. Division truncates toward zero."""
+    raise NotImplementedError
+
+def test_eval_rpn(f):
+    run_cases(f, [C(["2", "1", "+", "3", "*"], out=9), C(["4", "13", "5", "/", "+"], out=6),
+                  C(["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"], out=22),
+                  C(["-7", "2", "/"], out=-3), C(["5"], out=5)])
+
+
 @problem(11, "🟡", "stack of (prev_string, count)")
 def decode_string(s: str) -> str:
     """LC 394 · Decode k[encoded] (it can be nested): "3[a2[c]]" → "accaccacc"."""
@@ -591,6 +631,17 @@ def test_diameter(f):
     run_cases(lambda v: f(build_tree(v)),
               [C([1, 2, 3, 4, 5], out=3), C([1, 2], out=1), C([1], out=0),
                C([1, 2, None, 3, 4, 5, None, None, 6], out=4)], name="diameter")
+
+
+@problem(6, "🟡", "return height or -1 (unbalanced)")
+def is_balanced(root: Optional[TreeNode]) -> bool:
+    """LC 110 · Do the heights of every node's two subtrees differ by at most 1? O(n)."""
+    raise NotImplementedError
+
+def test_is_balanced(f):
+    run_cases(lambda v: f(build_tree(v)),
+              [C([3, 9, 20, None, None, 15, 7], out=True), C([1, 2, 2, 3, 3, None, None, 4, 4], out=False), C([], out=True),
+               C([1, 2, 2, 3, None, None, 3, 4, None, None, 4], out=False)], name="is_balanced")
 
 
 @problem(6, "🟡", "BST: pass (low, high) down")
@@ -683,6 +734,17 @@ def oranges_rotting(grid: List[List[int]]) -> int:
 def test_oranges_rotting(f):
     run_cases(f, [C([[2, 1, 1], [1, 1, 0], [0, 1, 1]], out=4), C([[2, 1, 1], [0, 1, 1], [1, 0, 1]], out=-1),
                   C([[0, 2]], out=0), C([[0]], out=0), C([[1]], out=-1), C([[2, 1, 1, 1, 1]], out=4)])
+
+
+@problem(7, "🟡", "level order: last node of each level")
+def right_side_view(root: Optional[TreeNode]) -> List[int]:
+    """LC 199 · The values you'd see looking at the tree from the right, top to bottom."""
+    raise NotImplementedError
+
+def test_right_side_view(f):
+    run_cases(lambda v: f(build_tree(v)),
+              [C([1, 2, 3, None, 5, None, 4], out=[1, 3, 4]), C([1, None, 3], out=[1, 3]), C([], out=[]),
+               C([1, 2], out=[1, 2]), C([1, 2, 3, 4], out=[1, 3, 4])], name="right_side_view")
 
 
 @problem(7, "🟡", "BFS shortest path in a graph")
@@ -962,6 +1024,16 @@ def test_exist(f):
                   C([["a"]], "a", out=True), C([["a", "b"], ["c", "d"]], "abdc", out=True)])
 
 
+@problem(12, "🟡", "build with open/close counts")
+def generate_parenthesis(n: int) -> List[str]:
+    """LC 22 · Every well-formed string of n pairs of parentheses, in any order."""
+    raise NotImplementedError
+
+def test_generate_parenthesis(f):
+    run_cases(f, [C(3, out=["((()))", "(()())", "(())()", "()(())", "()()()"]), C(1, out=["()"]),
+                  C(2, out=["(())", "()()"])], unordered)
+
+
 # ════════════════════════════════════════════════════════════════════════════
 # 13. Dynamic Programming (Day 5)
 # ════════════════════════════════════════════════════════════════════════════
@@ -1082,6 +1154,16 @@ def test_subarray_sum(f):
                   C([3, 4, 7, 2, -3, 1, 4, 2], 7, out=4), C([1], 0, out=0)])
 
 
+@problem(14, "🟡", "prefix % k → first index")
+def check_subarray_sum(nums: List[int], k: int) -> bool:
+    """LC 523 · Is there a subarray of length ≥ 2 whose sum is a multiple of k (0 counts)?"""
+    raise NotImplementedError
+
+def test_check_subarray_sum(f):
+    run_cases(f, [C([23, 2, 4, 6, 7], 6, out=True), C([23, 2, 6, 4, 7], 6, out=True), C([23, 2, 6, 4, 7], 13, out=False),
+                  C([0], 1, out=False), C([5, 0, 0, 0], 3, out=True), C([1, 0], 2, out=False), C([0, 0], 1, out=True)])
+
+
 # ════════════════════════════════════════════════════════════════════════════
 # 15. Greedy (Day 6)
 # ════════════════════════════════════════════════════════════════════════════
@@ -1112,6 +1194,16 @@ def jump(nums: List[int]) -> int:
 
 def test_jump(f):
     run_cases(f, [C([2, 3, 1, 1, 4], out=2), C([2, 3, 0, 1, 4], out=2), C([0], out=0), C([1, 2, 3], out=2)])
+
+
+@problem(15, "🟡", "last occurrence, cut at end")
+def partition_labels(s: str) -> List[int]:
+    """LC 763 · Split s into as many parts as possible so each letter appears in only one part. Return the sizes."""
+    raise NotImplementedError
+
+def test_partition_labels(f):
+    run_cases(f, [C("ababcbacadefegdehijhklij", out=[9, 7, 8]), C("eccbbbbdec", out=[10]), C("abc", out=[1, 1, 1]),
+                  C("a", out=[1])])
 
 
 @problem(15, "🟢", "total check + reset start")
