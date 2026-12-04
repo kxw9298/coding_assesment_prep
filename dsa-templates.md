@@ -7,7 +7,7 @@
 - 🟢 **Rarely asked**: skip unless you're ahead. `practice/run.py` hides these by default.
 - **Out of scope:** segment and Fenwick trees, KMP, bitmask DP, A\*. They're rarely asked at senior infra level.
 
-**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Topics are ordered by priority. To practice, use the [`practice/`](practice/) folder: one file per template, with tests, grouped by topic (`01_arrays_hashing/`, …) and priority (`1_must_know/`, `2_important/`, `3_rarely_asked/`). Run a single file directly, or use `practice/run.py` to run many at once.
+**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Topics are ordered by priority. To practice, use the [`practice/`](practice/) folder: one file per template, with tests, grouped by topic (`01_arrays_hashing/`, …) and priority (`1_must_know/`, `2_important/`, `3_rarely_asked/`). Run a single file directly, or use `practice/run.py` to run many at once. For the 62 NeetCode must-do problems with LeetCode links, see [`neetcode-must-do.md`](neetcode-must-do.md).
 
 **Brush-up plan (under a week):**
 
