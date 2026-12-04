@@ -2,7 +2,21 @@
 
 🔴 **Must know**: write it from memory in under 5 minutes. 🟡 **Important**: know the idea and practice 1–2 problems. 🟢 **If time**.
 
-**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Retype the 🔴 templates from memory every day until they're automatic, then work through the practice lists. Topics are ordered by priority.
+**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Topics are ordered by priority. To practice, use [`practice.py`](practice.py): it has one problem per template, with tests.
+
+**Brush-up plan (under a week):**
+
+| Day | Topics | Run |
+|---|---|---|
+| 1 | Arrays & Hashing, Two Pointers, Sliding Window | `python practice.py --day 1` |
+| 2 | Binary Search, Linked List (incl. LRU), Stack | `python practice.py --day 2` |
+| 3 | Trees (DFS), BFS | `python practice.py --day 3` |
+| 4 | Graphs, Heap, Intervals | `python practice.py --day 4` |
+| 5 | Backtracking, Dynamic Programming | `python practice.py --day 5` |
+| 6 | Prefix Sum, Greedy, Trie, Matrices, Bits | `python practice.py --day 6` |
+| 7 | `git checkout practice.py`, then redo every 🔴 problem, timed | `python practice.py --must` |
+
+Each day: reread that day's templates here (about 15 minutes), then solve the 🔴 problems (required) and the 🟡 problems (if time). Skip 🟢 unless you're ahead.
 
 **Before you hit Run, check:** every name you use is defined · the helper you wrote is actually called · you return the right thing (`dummy.next`, `left`, `res`) · the return type matches the function signature · `path[:]` copies before you save it · `nonlocal` for any outer variable you reassign · `deque([root])` and `popleft()` · per-level code sits outside the `for` loop · bounds checks use the **new** coordinates (`nr`, `nc`).
 
