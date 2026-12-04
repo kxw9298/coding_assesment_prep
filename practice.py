@@ -208,6 +208,8 @@ def problem(topic, priority, template):
 # 1. Arrays & Hashing (Day 1)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(1, "🔴", "complement lookup")
 def two_sum(nums: List[int], target: int) -> List[int]:
     """LC 1 · Return the indices of the two numbers that add up to target (exactly one answer)."""
@@ -239,6 +241,9 @@ def test_group_anagrams(f):
                   C(["ab", "ba", "abc", "cab", "bca", "xyz"], out=[["ab", "ba"], ["abc", "bca", "cab"], ["xyz"]])], canon)
 
 
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(1, "🟡", "set, count from run start")
 def longest_consecutive(nums: List[int]) -> int:
     """LC 128 · Length of the longest run of consecutive integers, in O(n)."""
@@ -263,6 +268,8 @@ def test_product_except_self(f):
 # 2. Two Pointers (Day 1)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(2, "🔴", "opposite ends")
 def two_sum_sorted(numbers: List[int], target: int) -> List[int]:
     """LC 167 · The array is sorted. Return the 1-indexed positions of the pair, in O(1) space."""
@@ -284,6 +291,9 @@ def test_three_sum(f):
                   C([-2, 0, 1, 1, 2], out=[[-2, 0, 2], [-2, 1, 1]])], canon)
 
 
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(2, "🟡", "move the shorter side")
 def max_area(height: List[int]) -> int:
     """LC 11 · The most water two lines can hold: width × the shorter height."""
@@ -292,6 +302,9 @@ def max_area(height: List[int]) -> int:
 def test_max_area(f):
     run_cases(f, [C([1, 8, 6, 2, 5, 4, 8, 3, 7], out=49), C([1, 1], out=1), C([4, 3, 2, 1, 4], out=16), C([1, 2, 1], out=2)])
 
+
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
 
 @problem(2, "🟢", "write pointer")
 def move_zeroes(nums: List[int]) -> None:
@@ -317,6 +330,8 @@ def test_sort_colors(f):
 # 3. Sliding Window (Day 1)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(3, "🔴", "variable window: longest")
 def length_of_longest_substring(s: str) -> int:
     """LC 3 · Length of the longest substring with no repeated characters."""
@@ -336,6 +351,9 @@ def test_check_inclusion(f):
     run_cases(f, [C("ab", "eidbaooo", out=True), C("ab", "eidboaoo", out=False), C("adc", "dcda", out=True),
                   C("abc", "ab", out=False), C("a", "a", out=True)])
 
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(3, "🟡", "variable window: shortest")
 def min_window(s: str, t: str) -> str:
@@ -360,6 +378,8 @@ def test_character_replacement(f):
 # 4. Binary Search (Day 2)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(4, "🔴", "exact target")
 def binary_search(nums: List[int], target: int) -> int:
     """LC 704 · The index of target in a sorted array, or -1."""
@@ -379,6 +399,9 @@ def test_min_eating_speed(f):
     run_cases(f, [C([3, 6, 7, 11], 8, out=4), C([30, 11, 23, 4, 20], 5, out=30), C([30, 11, 23, 4, 20], 6, out=23),
                   C([1], 1, out=1), C([1_000_000_000], 2, out=500_000_000)])
 
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(4, "🟡", "rotated: one half is sorted")
 def search_rotated(nums: List[int], target: int) -> int:
@@ -411,6 +434,9 @@ def test_search_matrix(f):
                   C([[1, 3]], 3, out=True), C([[1], [3]], 2, out=False)])
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
 @problem(4, "🟢", "bisect on timestamps")
 class TimeMap:
     """LC 981 · set(key, value, t) with increasing t; get(key, t) = the value with the largest time ≤ t, or ""."""
@@ -442,6 +468,8 @@ def test_search_insert(f):
 # ════════════════════════════════════════════════════════════════════════════
 # 5. Linked List (Day 2)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
 
 @problem(5, "🔴", "reverse")
 def reverse_list(head: Optional[ListNode]) -> Optional[ListNode]:
@@ -497,6 +525,9 @@ def test_LRUCache(cls):
             "LRUCache(1) key != value")
 
 
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(5, "🟡", "gap of n (fast starts ahead)")
 def remove_nth_from_end(head: Optional[ListNode], n: int) -> Optional[ListNode]:
     """LC 19 · Remove the nth node from the end in one pass."""
@@ -523,88 +554,10 @@ def test_reorder_list(f):
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# 11. Stack (Day 2)
-# ════════════════════════════════════════════════════════════════════════════
-
-@problem(11, "🔴", "matching pairs")
-def is_valid_parentheses(s: str) -> bool:
-    """LC 20 · Are the brackets ()[]{} balanced and correctly nested?"""
-    raise NotImplementedError
-
-def test_is_valid_parentheses(f):
-    run_cases(f, [C("()", out=True), C("()[]{}", out=True), C("(]", out=False), C("([)]", out=False),
-                  C("{[]}", out=True), C("(", out=False), C("]", out=False)])
-
-
-@problem(11, "🟡", "monotonic stack")
-def daily_temperatures(temps: List[int]) -> List[int]:
-    """LC 739 · For each day, how many days until a warmer one (0 if never)."""
-    raise NotImplementedError
-
-def test_daily_temperatures(f):
-    run_cases(f, [C([73, 74, 75, 71, 69, 72, 76, 73], out=[1, 1, 4, 2, 1, 1, 0, 0]),
-                  C([30, 40, 50, 60], out=[1, 1, 1, 0]), C([30, 60, 90], out=[1, 1, 0]), C([90, 80], out=[0, 0])])
-
-
-@problem(11, "🟡", "stack of (val, current_min)")
-class MinStack:
-    """LC 155 · push, pop, top and getMin, all in O(1)."""
-    def __init__(self):
-        pass
-
-    def push(self, val: int) -> None:
-        raise NotImplementedError
-
-    def pop(self) -> None:
-        raise NotImplementedError
-
-    def top(self) -> int:
-        raise NotImplementedError
-
-    def getMin(self) -> int:
-        raise NotImplementedError
-
-def test_MinStack(cls):
-    run_ops(cls(), [("push", (-2,), None), ("push", (0,), None), ("push", (-3,), None), ("getMin", (), -3),
-                    ("pop", (), None), ("top", (), 0), ("getMin", (), -2)], "MinStack")
-    run_ops(cls(), [("push", (1,), None), ("push", (1,), None), ("pop", (), None), ("getMin", (), 1)],
-            "MinStack with a duplicate minimum")
-
-
-@problem(11, "🟢", "operand stack")
-def eval_rpn(tokens: List[str]) -> int:
-    """LC 150 · Evaluate Reverse Polish Notation with + - * /. Division truncates toward zero."""
-    raise NotImplementedError
-
-def test_eval_rpn(f):
-    run_cases(f, [C(["2", "1", "+", "3", "*"], out=9), C(["4", "13", "5", "/", "+"], out=6),
-                  C(["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"], out=22),
-                  C(["-7", "2", "/"], out=-3), C(["5"], out=5)])
-
-
-@problem(11, "🟡", "stack of (prev_string, count)")
-def decode_string(s: str) -> str:
-    """LC 394 · Decode k[encoded] (it can be nested): "3[a2[c]]" → "accaccacc"."""
-    raise NotImplementedError
-
-def test_decode_string(f):
-    run_cases(f, [C("3[a]2[bc]", out="aaabcbc"), C("3[a2[c]]", out="accaccacc"),
-                  C("2[abc]3[cd]ef", out="abcabccdcdcdef"), C("abc", out="abc"), C("10[a]", out="a" * 10)])
-
-
-@problem(11, "🟢", "monotonic deque")
-def max_sliding_window(nums: List[int], k: int) -> List[int]:
-    """LC 239 · The max of every window of size k, in O(n)."""
-    raise NotImplementedError
-
-def test_max_sliding_window(f):
-    run_cases(f, [C([1, 3, -1, -3, 5, 3, 6, 7], 3, out=[3, 3, 5, 5, 6, 7]), C([1], 1, out=[1]),
-                  C([9, 8, 7], 2, out=[9, 8]), C([1, 2, 3], 3, out=[3])])
-
-
-# ════════════════════════════════════════════════════════════════════════════
 # 6. Trees: DFS (Day 3)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
 
 @problem(6, "🔴", "return values")
 def max_depth(root: Optional[TreeNode]) -> int:
@@ -636,6 +589,9 @@ def test_diameter(f):
               [C([1, 2, 3, 4, 5], out=3), C([1, 2], out=1), C([1], out=0),
                C([1, 2, None, 3, 4, 5, None, None, 6], out=4)], name="diameter")
 
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(6, "🟡", "return height or -1 (unbalanced)")
 def is_balanced(root: Optional[TreeNode]) -> bool:
@@ -695,6 +651,9 @@ def test_max_path_sum(f):
               name="max_path_sum")
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
 @problem(6, "🟢", "pre-order + '#' for null")
 class Codec:
     """LC 297 · Serialize a binary tree to a string and back."""
@@ -719,6 +678,8 @@ def test_Codec(cls):
 # 7. BFS (Day 3)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(7, "🔴", "level order")
 def level_order(root: Optional[TreeNode]) -> List[List[int]]:
     """LC 102 · Node values level by level, left to right."""
@@ -740,6 +701,9 @@ def test_oranges_rotting(f):
                   C([[0, 2]], out=0), C([[0]], out=0), C([[1]], out=-1), C([[2, 1, 1, 1, 1]], out=4)])
 
 
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(7, "🟡", "level order: last node of each level")
 def right_side_view(root: Optional[TreeNode]) -> List[int]:
     """LC 199 · The values you'd see looking at the tree from the right, top to bottom."""
@@ -750,6 +714,9 @@ def test_right_side_view(f):
               [C([1, 2, 3, None, 5, None, 4], out=[1, 3, 4]), C([1, None, 3], out=[1, 3]), C([], out=[]),
                C([1, 2], out=[1, 2]), C([1, 2, 3, 4], out=[1, 3, 4])], name="right_side_view")
 
+
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
 
 @problem(7, "🟢", "BFS shortest path in a graph")
 def ladder_length(begin: str, end: str, word_list: List[str]) -> int:
@@ -764,6 +731,8 @@ def test_ladder_length(f):
 # ════════════════════════════════════════════════════════════════════════════
 # 8. Graphs (Day 4)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
 
 @problem(8, "🔴", "adjacency list + DFS + components")
 def count_components(n: int, edges: List[List[int]]) -> int:
@@ -805,6 +774,9 @@ def test_find_order(f):
             raise AssertionError(f"find_order({n}, {pre}) → {got!r} is not a valid order")
 
 
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(8, "🟡", "hashmap old → new")
 def clone_graph(node: Optional[GraphNode]) -> Optional[GraphNode]:
     """LC 133 · Deep-copy a connected undirected graph."""
@@ -840,6 +812,9 @@ def test_network_delay_time(f):
                   C([[1, 2, 1]], 2, 2, out=-1), C([[1, 2, 1], [2, 3, 2], [1, 3, 4]], 3, 1, out=3)])
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
 @problem(8, "🟢", "directed cycle (DFS visiting set)")
 def can_finish(num_courses: int, prerequisites: List[List[int]]) -> bool:
     """LC 207 · [a, b] means take b before a. Can you finish every course? (= no cycle)"""
@@ -866,6 +841,8 @@ def test_find_cheapest_price(f):
 # 9. Heap (Day 4)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(9, "🔴", "size-k max-heap (negated keys)")
 def k_closest(points: List[List[int]], k: int) -> List[List[int]]:
     """LC 973 · The k points closest to the origin, in any order."""
@@ -886,6 +863,9 @@ def test_find_kth_largest(f):
     run_cases(f, [C([3, 2, 1, 5, 6, 4], 2, out=5), C([3, 2, 3, 1, 2, 4, 5, 5, 6], 4, out=4),
                   C([1], 1, out=1), C([-1, -1], 2, out=-1)])
 
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(9, "🟡", "k-way merge")
 def merge_k_lists(lists: List[Optional[ListNode]]) -> Optional[ListNode]:
@@ -932,6 +912,8 @@ def test_least_interval(f):
 # 10. Intervals (Day 4)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
 @problem(10, "🔴", "sort by start, merge")
 def merge_intervals(intervals: List[List[int]]) -> List[List[int]]:
     """LC 56 · Merge every overlapping interval. Touching intervals ([1,4] and [4,5]) merge."""
@@ -951,6 +933,9 @@ def test_min_meeting_rooms(f):
     run_cases(f, [C([[0, 30], [5, 10], [15, 20]], out=2), C([[7, 10], [2, 4]], out=1), C([[1, 5], [5, 10]], out=1),
                   C([[1, 10], [2, 9], [3, 8]], out=3), C([], out=0)])
 
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(10, "🟡", "sort by end, keep greedily")
 def erase_overlap_intervals(intervals: List[List[int]]) -> int:
@@ -974,8 +959,98 @@ def test_insert_interval(f):
 
 
 # ════════════════════════════════════════════════════════════════════════════
+# 11. Stack (Day 2)
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
+
+@problem(11, "🔴", "matching pairs")
+def is_valid_parentheses(s: str) -> bool:
+    """LC 20 · Are the brackets ()[]{} balanced and correctly nested?"""
+    raise NotImplementedError
+
+def test_is_valid_parentheses(f):
+    run_cases(f, [C("()", out=True), C("()[]{}", out=True), C("(]", out=False), C("([)]", out=False),
+                  C("{[]}", out=True), C("(", out=False), C("]", out=False)])
+
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
+@problem(11, "🟡", "monotonic stack")
+def daily_temperatures(temps: List[int]) -> List[int]:
+    """LC 739 · For each day, how many days until a warmer one (0 if never)."""
+    raise NotImplementedError
+
+def test_daily_temperatures(f):
+    run_cases(f, [C([73, 74, 75, 71, 69, 72, 76, 73], out=[1, 1, 4, 2, 1, 1, 0, 0]),
+                  C([30, 40, 50, 60], out=[1, 1, 1, 0]), C([30, 60, 90], out=[1, 1, 0]), C([90, 80], out=[0, 0])])
+
+
+@problem(11, "🟡", "stack of (val, current_min)")
+class MinStack:
+    """LC 155 · push, pop, top and getMin, all in O(1)."""
+    def __init__(self):
+        pass
+
+    def push(self, val: int) -> None:
+        raise NotImplementedError
+
+    def pop(self) -> None:
+        raise NotImplementedError
+
+    def top(self) -> int:
+        raise NotImplementedError
+
+    def getMin(self) -> int:
+        raise NotImplementedError
+
+def test_MinStack(cls):
+    run_ops(cls(), [("push", (-2,), None), ("push", (0,), None), ("push", (-3,), None), ("getMin", (), -3),
+                    ("pop", (), None), ("top", (), 0), ("getMin", (), -2)], "MinStack")
+    run_ops(cls(), [("push", (1,), None), ("push", (1,), None), ("pop", (), None), ("getMin", (), 1)],
+            "MinStack with a duplicate minimum")
+
+
+@problem(11, "🟡", "stack of (prev_string, count)")
+def decode_string(s: str) -> str:
+    """LC 394 · Decode k[encoded] (it can be nested): "3[a2[c]]" → "accaccacc"."""
+    raise NotImplementedError
+
+def test_decode_string(f):
+    run_cases(f, [C("3[a]2[bc]", out="aaabcbc"), C("3[a2[c]]", out="accaccacc"),
+                  C("2[abc]3[cd]ef", out="abcabccdcdcdef"), C("abc", out="abc"), C("10[a]", out="a" * 10)])
+
+
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
+@problem(11, "🟢", "operand stack")
+def eval_rpn(tokens: List[str]) -> int:
+    """LC 150 · Evaluate Reverse Polish Notation with + - * /. Division truncates toward zero."""
+    raise NotImplementedError
+
+def test_eval_rpn(f):
+    run_cases(f, [C(["2", "1", "+", "3", "*"], out=9), C(["4", "13", "5", "/", "+"], out=6),
+                  C(["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"], out=22),
+                  C(["-7", "2", "/"], out=-3), C(["5"], out=5)])
+
+
+@problem(11, "🟢", "monotonic deque")
+def max_sliding_window(nums: List[int], k: int) -> List[int]:
+    """LC 239 · The max of every window of size k, in O(n)."""
+    raise NotImplementedError
+
+def test_max_sliding_window(f):
+    run_cases(f, [C([1, 3, -1, -3, 5, 3, 6, 7], 3, out=[3, 3, 5, 5, 6, 7]), C([1], 1, out=[1]),
+                  C([9, 8, 7], 2, out=[9, 8]), C([1, 2, 3], 3, out=[3])])
+
+
+# ════════════════════════════════════════════════════════════════════════════
 # 12. Backtracking (Day 5)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
 
 @problem(12, "🔴", "choose → explore → undo")
 def subsets(nums: List[int]) -> List[List[int]]:
@@ -996,6 +1071,9 @@ def test_combination_sum(f):
                   C([2], 1, out=[])], canon)
 
 
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(12, "🟡", "used[] flags")
 def permutations(nums: List[int]) -> List[List[int]]:
     """LC 46 · Every ordering of distinct numbers, in any order."""
@@ -1004,17 +1082,6 @@ def permutations(nums: List[int]) -> List[List[int]]:
 def test_permutations(f):
     run_cases(f, [C([1, 2, 3], out=[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]),
                   C([0, 1], out=[[0, 1], [1, 0]]), C([1], out=[[1]])], unordered)
-
-
-@problem(12, "🟢", "sort + skip duplicates")
-def subsets_with_dup(nums: List[int]) -> List[List[int]]:
-    """LC 90 · Every subset when the input may contain duplicates. No duplicate subsets."""
-    raise NotImplementedError
-
-def test_subsets_with_dup(f):
-    run_cases(f, [C([1, 2, 2], out=[[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]), C([0], out=[[], [0]]),
-                  C([4, 4, 4, 1, 4], out=[[], [1], [1, 4], [1, 4, 4], [1, 4, 4, 4], [1, 4, 4, 4, 4],
-                                          [4], [4, 4], [4, 4, 4], [4, 4, 4, 4]])], canon)
 
 
 @problem(12, "🟡", "grid backtracking (mark/unmark)")
@@ -1038,9 +1105,25 @@ def test_generate_parenthesis(f):
                   C(2, out=["(())", "()()"])], unordered)
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
+@problem(12, "🟢", "sort + skip duplicates")
+def subsets_with_dup(nums: List[int]) -> List[List[int]]:
+    """LC 90 · Every subset when the input may contain duplicates. No duplicate subsets."""
+    raise NotImplementedError
+
+def test_subsets_with_dup(f):
+    run_cases(f, [C([1, 2, 2], out=[[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]), C([0], out=[[], [0]]),
+                  C([4, 4, 4, 1, 4], out=[[], [1], [1, 4], [1, 4, 4], [1, 4, 4, 4], [1, 4, 4, 4, 4],
+                                          [4], [4, 4], [4, 4, 4], [4, 4, 4, 4]])], canon)
+
+
 # ════════════════════════════════════════════════════════════════════════════
 # 13. Dynamic Programming (Day 5)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🔴 Must know ───────────────────────────────────────────────────────────
 
 @problem(13, "🔴", "memo (top-down) / count ways")
 def climb_stairs(n: int) -> int:
@@ -1069,6 +1152,9 @@ def test_num_decodings(f):
     run_cases(f, [C("12", out=2), C("226", out=3), C("06", out=0), C("10", out=1), C("11106", out=2),
                   C("0", out=0), C("27", out=1)])
 
+
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(13, "🟡", "unbounded choices")
 def coin_change(coins: List[int], amount: int) -> int:
@@ -1126,6 +1212,9 @@ def test_unique_paths(f):
     run_cases(f, [C(3, 7, out=28), C(3, 2, out=3), C(1, 1, out=1), C(10, 10, out=48620)])
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
 @problem(13, "🟢", "two strings: insert/delete/replace")
 def min_distance(a: str, b: str) -> int:
     """LC 72 · Edit distance: the fewest insert/delete/replace operations to turn a into b."""
@@ -1138,6 +1227,8 @@ def test_min_distance(f):
 # ════════════════════════════════════════════════════════════════════════════
 # 14. Prefix Sum (Day 6)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(14, "🟡", "prefix array")
 def range_sums(nums: List[int], queries: List[List[int]]) -> List[int]:
@@ -1158,6 +1249,9 @@ def test_subarray_sum(f):
                   C([3, 4, 7, 2, -3, 1, 4, 2], 7, out=4), C([1], 0, out=0)])
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
 @problem(14, "🟢", "prefix % k → first index")
 def check_subarray_sum(nums: List[int], k: int) -> bool:
     """LC 523 · Is there a subarray of length ≥ 2 whose sum is a multiple of k (0 counts)?"""
@@ -1171,6 +1265,8 @@ def test_check_subarray_sum(f):
 # ════════════════════════════════════════════════════════════════════════════
 # 15. Greedy (Day 6)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🟡 Important ───────────────────────────────────────────────────────────
 
 @problem(15, "🟡", "Kadane")
 def max_subarray(nums: List[int]) -> int:
@@ -1190,6 +1286,9 @@ def test_can_jump(f):
     run_cases(f, [C([2, 3, 1, 1, 4], out=True), C([3, 2, 1, 0, 4], out=False), C([0], out=True),
                   C([2, 0, 0], out=True), C([1, 0, 1], out=False)])
 
+
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
 
 @problem(15, "🟢", "BFS-like levels of reach")
 def jump(nums: List[int]) -> int:
@@ -1224,6 +1323,8 @@ def test_can_complete_circuit(f):
 # 16. Trie (Day 6)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(16, "🟡", "insert / search / prefix")
 class Trie:
     """LC 208 · insert, search (whole word) and startsWith (prefix)."""
@@ -1244,6 +1345,9 @@ def test_Trie(cls):
                     ("startsWith", ("app",), True), ("insert", ("app",), None), ("search", ("app",), True),
                     ("startsWith", ("b",), False), ("search", ("apples",), False)], "Trie")
 
+
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
 
 @problem(16, "🟢", "trie + DFS on '.'")
 class WordDictionary:
@@ -1268,6 +1372,8 @@ def test_WordDictionary(cls):
 # 17. Matrices (Day 6)
 # ════════════════════════════════════════════════════════════════════════════
 
+# ── 🟡 Important ───────────────────────────────────────────────────────────
+
 @problem(17, "🟡", "transpose + reverse rows")
 def rotate(matrix: List[List[int]]) -> None:
     """LC 48 · Rotate an n×n matrix 90° clockwise, in place."""
@@ -1291,6 +1397,9 @@ def test_spiral_order(f):
                   C([[1]], out=[1]), C([[1], [2], [3]], out=[1, 2, 3]), C([[1, 2, 3]], out=[1, 2, 3])])
 
 
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
+
 @problem(17, "🟢", "first row/column as markers")
 def set_zeroes(matrix: List[List[int]]) -> None:
     """LC 73 · If a cell is 0, set its whole row and column to 0, in place. Aim for O(1) extra space."""
@@ -1305,6 +1414,8 @@ def test_set_zeroes(f):
 # ════════════════════════════════════════════════════════════════════════════
 # 18. Bit Tricks (Day 6)
 # ════════════════════════════════════════════════════════════════════════════
+
+# ── 🟢 Rarely asked (hidden unless --all) ──────────────────────────────────
 
 @problem(18, "🟢", "XOR cancels pairs")
 def single_number(nums: List[int]) -> int:
@@ -1328,6 +1439,10 @@ def test_count_bits(f):
 # Runner
 # ════════════════════════════════════════════════════════════════════════════
 
+PRIORITY_LABEL = {"🔴": "🔴 Must know", "🟡": "🟡 Important", "🟢": "🟢 Rarely asked"}
+PRIORITY_RANK = {"🔴": 0, "🟡": 1, "🟢": 2}
+
+
 def main(argv):
     day = None
     if "--day" in argv:
@@ -1338,9 +1453,7 @@ def main(argv):
     show_all = "--all" in argv
     filters = [a.lower() for a in argv if not a.startswith("--")]
 
-    counts = {"✅": 0, "❌": 0, "⬜": 0, "💥": 0}
-    current_topic = None
-    hidden = 0
+    selected, hidden = [], 0
     for topic, priority, template, name in REGISTRY:
         topic_name, topic_day = TOPICS[topic]
         if must and priority != "🔴":
@@ -1354,9 +1467,18 @@ def main(argv):
         if priority == "🟢" and not show_all and not filters:
             hidden += 1
             continue
-        if topic != current_topic:
+        selected.append((topic, priority, template, name))
+    selected.sort(key=lambda p: (p[0], PRIORITY_RANK[p[1]]))   # group by topic, then priority
+
+    by_priority = {p: [0, 0] for p in PRIORITY_RANK}            # priority → [passed, total]
+    current = (None, None)
+    for topic, priority, template, name in selected:
+        topic_name, topic_day = TOPICS[topic]
+        if topic != current[0]:
             print(f"\n{topic}. {topic_name} (Day {topic_day})")
-            current_topic = topic
+        if (topic, priority) != current:
+            print(f"  {PRIORITY_LABEL[priority]}")
+        current = (topic, priority)
 
         detail = ""
         try:
@@ -1369,14 +1491,16 @@ def main(argv):
         except Exception as e:
             frame = traceback.extract_tb(e.__traceback__)[-1]
             status, detail = "💥", f"{type(e).__name__}: {e} (line {frame.lineno})"
-        counts[status] += 1
-        print(f"  {status} {priority} {name:<32} {template}")
+        by_priority[priority][1] += 1
+        by_priority[priority][0] += status == "✅"
+        print(f"    {status} {name:<32} {template}")
         if detail:
-            print(f"        {detail[:300]}")
+            print(f"          {detail[:300]}")
 
-    total = sum(counts.values())
-    print(f"\n{counts['✅']}/{total} passed · {counts['❌']} failed · {counts['💥']} crashed · {counts['⬜']} not started"
-          + (f" · {hidden} 🟢 hidden (--all to show)" if hidden else ""))
+    parts = [f"{p} {done}/{total}" for p, (done, total) in by_priority.items() if total]
+    if hidden:
+        parts.append(f"{hidden} 🟢 hidden (--all to show)")
+    print("\nPassed: " + " · ".join(parts) if parts else "\nNo problems match.")
 
 
 if __name__ == "__main__":
