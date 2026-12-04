@@ -2,11 +2,23 @@
 
 🔴 **Must know**: write it from memory in under 5 minutes. 🟡 **Important**: know the idea and practice 1–2 problems. 🟢 **If time**.
 
-**Before you hit Run, check:** every name you use is defined · the helper you wrote is actually called · you return the right thing (`dummy.next`, `left`, `res`) · the return type matches the function signature · `path[:]` copies before you save it · `nonlocal` for any outer variable you reassign · `deque([root])` and `popleft()` · per-level code sits outside the `for` loop.
+**How to use this file:** each topic lists the templates to **memorize**, by priority, then the problems to **practice**, in order. Retype the 🔴 templates from memory every day until they're automatic, then work through the practice lists. Topics are ordered by priority.
+
+**Before you hit Run, check:** every name you use is defined · the helper you wrote is actually called · you return the right thing (`dummy.next`, `left`, `res`) · the return type matches the function signature · `path[:]` copies before you save it · `nonlocal` for any outer variable you reassign · `deque([root])` and `popleft()` · per-level code sits outside the `for` loop · bounds checks use the **new** coordinates (`nr`, `nc`).
 
 ---
 
 ## 1. Arrays & Hashing 🔴
+
+**Memorize:**
+- 🔴 Complement lookup with a dict (Two Sum)
+- 🔴 Frequency count with `Counter`, then the top k (Top K Frequent)
+- 🔴 Group by a canonical key with `defaultdict(list)` (Group Anagrams)
+- 🟡 Set membership, counting only from the start of a run (Longest Consecutive)
+- 🟡 Prefix and suffix products (Product of Array Except Self)
+
+**Practice (in order):** Two Sum → Valid Anagram → Group Anagrams → Top K Frequent Elements → Product of Array Except Self → Longest Consecutive Sequence
+
 **Recognize:** "find a pair", "count", "group", "seen before?", or anything that needs an O(1) lookup.
 ```python
 from collections import Counter, defaultdict
@@ -17,7 +29,7 @@ for i, x in enumerate(nums):
     if target - x in seen: return [seen[target - x], i]
     seen[x] = i
 
-# frequency (Top K Frequent): count, then take the top k
+# frequency (Top K Frequent)
 cnt = Counter(nums)
 return [x for x, _ in cnt.most_common(k)]      # or a heap of size k
 
@@ -32,12 +44,30 @@ for x in s:
         y = x
         while y + 1 in s: y += 1
         best = max(best, y - x + 1)
+
+# prefix × suffix (Product of Array Except Self), no division
+res, pre = [1] * len(nums), 1
+for i in range(len(nums)):
+    res[i] = pre; pre *= nums[i]
+suf = 1
+for i in range(len(nums) - 1, -1, -1):
+    res[i] *= suf; suf *= nums[i]
 ```
-**Pitfall:** store the value before or after the check on purpose. In Two Sum, check first, then store, so an element isn't paired with itself.
+
+**Pitfall:** in Two Sum, check first and store second, so an element isn't paired with itself.
 
 ---
 
 ## 2. Two Pointers 🔴
+
+**Memorize:**
+- 🔴 Opposite ends on a sorted array (Two Sum II)
+- 🔴 3Sum: sort, fix `i`, run two pointers on the rest, skip duplicates
+- 🟡 Container With Most Water: always move the **shorter** side
+- 🟢 Write pointer (Move Zeroes), Dutch flag (Sort Colors)
+
+**Practice (in order):** Valid Palindrome → Two Sum II → 3Sum → Container With Most Water → Move Zeroes → Sort Colors → 🟢 Trapping Rain Water
+
 **Recognize:** the array is sorted (or sorting is allowed), and you're looking for pairs or triplets.
 ```python
 # opposite ends
@@ -48,7 +78,7 @@ while l < r:
     if s < target: l += 1        # need bigger
     else: r -= 1                 # need smaller
 
-# 3Sum: sort, fix i, then run two pointers on the rest
+# 3Sum
 nums.sort(); res = []
 for i in range(len(nums) - 2):
     if i > 0 and nums[i] == nums[i - 1]: continue          # skip duplicate i
@@ -62,13 +92,23 @@ for i in range(len(nums) - 2):
             l += 1
             while l < r and nums[l] == nums[l - 1]: l += 1  # skip duplicate l
 ```
-🟢 **Write pointer** (Move Zeroes): `w = 0`; for each element to keep, swap it to `nums[w]` and do `w += 1`.
 
-🟢 **Dutch flag** (Sort Colors): three pointers `lo, i, hi`. A 0 is swapped to `lo` (advance both `lo` and `i`); a 2 is swapped to `hi` (only move `hi`, not `i`).
+🟢 **Write pointer:** `w = 0`; for each element to keep, swap it to `nums[w]` and do `w += 1`.
+
+🟢 **Dutch flag:** three pointers `lo, i, hi`. A 0 is swapped to `lo` (advance both `lo` and `i`); a 2 is swapped to `hi` (only move `hi`, not `i`).
 
 ---
 
 ## 3. Sliding Window 🔴
+
+**Memorize:**
+- 🔴 Variable length, longest valid window: expand, shrink **while invalid**, record **after** the loop
+- 🔴 Fixed length k: expand, and once the size is k, record and shrink by one
+- 🟡 Shortest valid window: shrink **while valid**, record **inside** the loop
+- 🟡 "Replace at most k" check: `(end - start + 1) - max_freq > k` means the window is invalid
+
+**Practice (in order):** Best Time to Buy and Sell Stock → Longest Substring Without Repeating Characters → Longest Repeating Character Replacement → Permutation in String → Minimum Window Substring
+
 **Recognize:** a **contiguous** subarray or substring, and "longest/shortest/max with some condition".
 ```python
 # variable length: longest valid window (Longest Substring Without Repeating Characters)
@@ -80,7 +120,7 @@ for end, ch in enumerate(s):
         start += 1
     best = max(best, end - start + 1)         # 3. window is valid here
 
-# fixed length k (Max Sum of Size K)
+# fixed length k (Max Sum of Size K, Permutation in String)
 state, start, best = 0, 0, float('-inf')
 for end in range(len(nums)):
     state += nums[end]
@@ -88,14 +128,30 @@ for end in range(len(nums)):
         best = max(best, state)
         state -= nums[start]
         start += 1
-```
-**Pitfall:** the answer goes **after** the `while` loop for "longest", and **inside** it for "shortest".
 
-🟡 **Shortest valid window** (Minimum Window Substring): `while valid: best = min(best, end - start + 1); remove s[start]; start += 1`.
+# shortest valid window (Minimum Window Substring)
+for end in range(len(s)):
+    # add s[end] to state
+    while valid(state):
+        best = min(best, end - start + 1)
+        # remove s[start] from state
+        start += 1
+```
+
+**Pitfall:** the answer goes **after** the `while` loop for "longest", and **inside** it for "shortest".
 
 ---
 
 ## 4. Binary Search 🔴
+
+**Memorize:**
+- 🔴 Exact target: `while l <= r`, then `l = m + 1` or `r = m - 1`
+- 🔴 Search on the answer: `while l < r`, `r = m` if feasible, else `l = m + 1`, return `l`
+- 🟡 Rotated array: one half is always sorted
+- 🟢 `bisect.bisect_left(nums, x)` for the first index with value ≥ x
+
+**Practice (in order):** Binary Search → Search a 2D Matrix → Koko Eating Bananas → Find Minimum in Rotated Sorted Array → Search in Rotated Sorted Array → 🟡 Capacity to Ship Packages → 🟡 Time Based Key-Value Store
+
 **Recognize:** sorted input, **or** "find the minimum/maximum X such that…" where the answer is monotonic.
 ```python
 # exact target
@@ -107,29 +163,52 @@ while l <= r:
     else: r = m - 1
 return -1
 
-# search on the answer (Koko / Apple Harvest, shipping capacity)
+# search on the answer (Koko, shipping capacity)
 l, r = lo, hi                     # hi must always work
 while l < r:
     m = (l + r) // 2
     if feasible(m): r = m          # m works, but maybe smaller works too
     else: l = m + 1                # m fails, so skip it
 return l
-```
-**Pitfalls:** pair `l < r` with `r = m`, and `l <= r` with `r = m - 1`; mixing them up causes infinite loops. Write `mid = (l + r) // 2`, not `(r - l) // 2`. Ceiling division is `(a + b - 1) // b`.
 
-🟡 **Rotated array:** one half is always sorted. If `nums[l] <= nums[m]`, the left half is sorted: when `nums[l] <= target < nums[m]`, set `r = m - 1`, otherwise `l = m + 1`. Do the mirror for the right half. To find the minimum: `while l < r`, if `nums[m] > nums[r]` set `l = m + 1`, else `r = m`.
+# rotated array
+l, r = 0, len(nums) - 1
+while l <= r:
+    m = (l + r) // 2
+    if nums[m] == target: return m
+    if nums[l] <= nums[m]:                       # left half sorted
+        if nums[l] <= target < nums[m]: r = m - 1
+        else: l = m + 1
+    else:                                        # right half sorted
+        if nums[m] < target <= nums[r]: l = m + 1
+        else: r = m - 1
+# minimum of a rotated array: while l < r, if nums[m] > nums[r]: l = m + 1, else r = m
+```
+
+**Pitfalls:** pair `l < r` with `r = m`, and `l <= r` with `r = m - 1`; mixing them up causes infinite loops. Write `mid = (l + r) // 2`, not `(r - l) // 2`. Ceiling division is `(a + b - 1) // b`.
 
 ---
 
 ## 5. Linked List 🔴
-**Recognize:** any linked-list problem. Most of them combine these three building blocks.
+
+**Memorize:**
+- 🔴 Reverse (`prev`, `curr`, save `next` first)
+- 🔴 Fast/slow pointers (middle of the list, cycle detection)
+- 🔴 Dummy node + merge two sorted lists
+- 🔴 LRU Cache (hashmap + doubly linked list) ⭐
+- 🟡 Remove Nth From End: move `fast` n steps ahead, then move both
+- 🟡 Reorder List = find the middle + reverse the second half + merge the two halves
+
+**Practice (in order):** Reverse Linked List → Merge Two Sorted Lists → Linked List Cycle → Remove Nth Node From End → Reorder List → LRU Cache → 🟡 Merge K Sorted Lists
+
+**Recognize:** any linked-list problem. Most of them combine these building blocks.
 ```python
-# 1. fast/slow: middle of the list; a cycle exists if they ever meet
+# fast/slow: middle of the list; a cycle exists if they ever meet
 slow = fast = head
 while fast and fast.next:
     slow, fast = slow.next, fast.next.next
 
-# 2. reverse
+# reverse
 prev, curr = None, head
 while curr:
     nxt = curr.next          # save first
@@ -137,7 +216,7 @@ while curr:
     prev, curr = curr, nxt
 # new head = prev
 
-# 3. dummy node: use when the head may change (merge, delete, swap)
+# dummy node: use when the head may change (merge, delete, swap)
 dummy = tail = ListNode()
 while l1 and l2:
     if l1.val < l2.val: tail.next, l1 = l1, l1.next
@@ -146,59 +225,90 @@ while l1 and l2:
 tail.next = l1 or l2
 return dummy.next
 ```
-**Pitfalls:** return `dummy.next`, never the original `head`. Save `next` before rewiring. Remove Nth From End: move `fast` n steps ahead first.
 
-### LRU Cache 🔴 ⭐ (hashmap + doubly linked list)
+**Pitfalls:** return `dummy.next`, never the original `head`. Save `next` before rewiring.
+
+### LRU Cache 🔴 ⭐
 ```python
 class Node:
-    def __init__(self, k=0, v=0): self.k, self.v, self.prev, self.next = k, v, None, None
+    def __init__(self, key=0, value=0):
+        self.key, self.value = key, value
+        self.prev = self.next = None
 
 class LRUCache:
-    def __init__(self, cap):
-        self.cap, self.map = cap, {}
-        self.head, self.tail = Node(), Node()     # sentinels: head ↔ … ↔ tail
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = {}
+        self.head, self.tail = Node(), Node()      # sentinels: head ↔ … ↔ tail
         self.head.next, self.tail.prev = self.tail, self.head
 
-    def _remove(self, n):
-        n.prev.next, n.next.prev = n.next, n.prev
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        node = self.cache[key]
+        self._move_to_front(node)
+        return node.value
 
-    def _add_front(self, n):                      # the most recent goes right after head
-        n.prev, n.next = self.head, self.head.next
-        self.head.next.prev = n
-        self.head.next = n
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            node = self.cache[key]
+            node.value = value                     # update in place, no new node
+            self._move_to_front(node)
+            return
+        node = Node(key, value)
+        self.cache[key] = node
+        self._insert(node)
+        if len(self.cache) > self.capacity:
+            lru = self.tail.prev
+            self._remove(lru)
+            del self.cache[lru.key]
 
-    def get(self, k):
-        if k not in self.map: return -1
-        n = self.map[k]; self._remove(n); self._add_front(n)
-        return n.v
+    def _insert(self, node):                       # 4 pointers; most recent goes right after head
+        node.prev, node.next = self.head, self.head.next
+        self.head.next.prev = node
+        self.head.next = node
 
-    def put(self, k, v):
-        if k in self.map: self._remove(self.map[k])
-        n = Node(k, v); self.map[k] = n; self._add_front(n)
-        if len(self.map) > self.cap:
-            lru = self.tail.prev; self._remove(lru); del self.map[lru.k]
+    def _remove(self, node):                       # 2 pointers
+        node.prev.next = node.next
+        node.next.prev = node.prev
+
+    def _move_to_front(self, node):
+        self._remove(node)
+        self._insert(node)
 ```
-Quick version: `OrderedDict` with `move_to_end(k)` and `popitem(last=False)`. Mention it, but expect to be asked for the DLL version.
+
+**Pitfalls:** create a node **only for a new key**; `get` and updating an existing key just move it. The node stores its `key` so that eviction can delete the dict entry. Methods defined in the class take `self`. Quick alternative: `OrderedDict` with `move_to_end` and `popitem(last=False)`. Mention it, then write the DLL version.
 
 ---
 
 ## 6. Trees: DFS 🔴
+
+**Memorize:**
+- 🔴 **Return values**: build the answer from the subtrees (height, sum, balanced)
+- 🔴 **Pass values down**: the node needs path information (max so far, remaining sum)
+- 🔴 **Global variable**: return one thing, accumulate another (Diameter, Tilt)
+- 🟡 BST: in-order traversal is sorted; `(low, high)` bounds; LCA by comparing values
+- 🟡 Max Path Sum: the global-variable template with `max(0, child)` to drop negative branches
+- 🟢 Serialize: pre-order traversal with `"#"` for null
+
+**Practice (in order):** Maximum Depth → Invert Binary Tree → Same Tree → Diameter of Binary Tree → Balanced Binary Tree → Count Good Nodes → Path Sum II → Validate BST → Kth Smallest in BST → LCA of a BST → 🟡 Binary Tree Maximum Path Sum → 🟢 Serialize and Deserialize
+
 **Recognize:** most binary tree questions. First decide what each call **returns** and what gets **passed down**.
 ```python
-# A. return values: build the answer from the subtrees (height, sum, balanced)
+# A. return values
 def dfs(node):
     if not node: return 0
     left, right = dfs(node.left), dfs(node.right)
     return 1 + max(left, right)
 
-# B. pass values down: the node needs path info (max so far, remaining sum)
+# B. pass values down
 def dfs(node, path_max):
     if not node: return 0
     good = 1 if node.val >= path_max else 0
     path_max = max(path_max, node.val)
     return good + dfs(node.left, path_max) + dfs(node.right, path_max)
 
-# C. global variable: return one thing, accumulate another (Diameter, Tilt, Max Path Sum)
+# C. global variable
 res = 0
 def dfs(node):
     nonlocal res
@@ -207,14 +317,26 @@ def dfs(node):
     res = max(res, l + r)        # the best path that bends here
     return 1 + max(l, r)         # what the parent needs: one straight arm
 dfs(root); return res
-```
-**Pitfalls:** call `dfs(root)` before you return. Use `nonlocal` for reassigned outer variables. Add a separate **leaf** check only for root-to-leaf problems (Path Sum, Min Depth).
 
-🟡 **BST:** an in-order traversal (`left → node → right`) visits nodes in sorted order (Kth Smallest). For Validate BST, pass `(low, high)` bounds down. For LCA in a BST: if both values are smaller, go left; if both are larger, go right; otherwise the current node is the answer.
+# BST in-order (sorted order)
+def inorder(node):
+    if not node: return
+    inorder(node.left); visit(node); inorder(node.right)
+```
+
+**Pitfalls:** call `dfs(root)` before you return. Use `nonlocal` for reassigned outer variables. Add a separate **leaf** check only for root-to-leaf problems (Path Sum, Min Depth). In backtracking on paths, `append` when you enter a node and `pop` when you leave it.
 
 ---
 
 ## 7. BFS 🔴
+
+**Memorize:**
+- 🔴 Tree level order: `for _ in range(len(q))` processes exactly one level
+- 🔴 Grid multi-source BFS with a step count (Rotting Oranges, 01-Matrix)
+- 🟡 Graph BFS shortest path from a single start (Word Ladder)
+
+**Practice (in order):** Level Order Traversal → Right Side View → Zigzag Level Order → Rotting Oranges → 01-Matrix → 🟡 Word Ladder → 🟢 Minimum Knight Moves
+
 **Recognize:** "level by level", or the **shortest path / minimum steps** in an unweighted graph or grid.
 ```python
 from collections import deque
@@ -230,7 +352,7 @@ while q:
         if node.right: q.append(node.right)
     res.append(level)                    # per-level work goes OUTSIDE the for loop
 
-# grid shortest path / multi-source (Rotting Oranges, 01-Matrix)
+# grid shortest path / multi-source
 dirs = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 q = deque(sources); seen = set(sources); steps = 0
 while q:
@@ -244,19 +366,31 @@ while q:
     steps += 1
 return -1
 ```
-**Pitfalls:** use `deque([root])`, not `deque(root)`, and `popleft()`, not `pop()`. Mark a cell **seen when you enqueue it**, not when you dequeue it.
+
+**Pitfalls:** use `deque([root])`, not `deque(root)`, and `popleft()`, not `pop()`. Mark a cell **seen when you enqueue it**. A "not visited" marker must be a value the setup can't produce (use −1 or `None`, not 0). Create a grid with `[[x] * n for _ in range(m)]`, never `[[x] * n] * m`.
 
 ---
 
 ## 8. Graphs 🔴
-**Recognize:** nodes plus edges, a grid of cells, "connected", "islands", "dependencies".
+
+**Memorize:**
+- 🔴 Build an adjacency list + DFS with a `visited` set + count components
+- 🔴 Grid DFS (Number of Islands), including starting from the border
+- 🔴 Topological sort, Kahn's algorithm (Course Schedule) ⭐
+- 🟡 Clone Graph: a hashmap from old node to new node
+- 🟡 Union-find (undirected cycles, components)
+- 🟡 Dijkstra (weighted shortest path)
+- 🟢 Directed cycle via DFS with a `visiting` set; Bellman-Ford (K stops)
+
+**Practice (in order):** Number of Islands → Max Area of Island → Clone Graph → Course Schedule → Course Schedule II → Pacific Atlantic Water Flow → Surrounded Regions → Number of Connected Components → Graph Valid Tree → Redundant Connection → 🟡 Network Delay Time
+
+**Recognize:** nodes plus edges, a grid of cells, "connected", "islands", "dependencies", "order".
 ```python
-# build an adjacency list (undirected)
+# adjacency list (undirected) + DFS + count components
 adj = {i: [] for i in range(n)}
 for u, v in edges:
     adj[u].append(v); adj[v].append(u)
 
-# DFS + count connected components
 visited = set()
 def dfs(u):
     if u in visited: return
@@ -268,16 +402,24 @@ for i in range(n):
     if i not in visited:
         dfs(i); components += 1
 
-# grid DFS (Number of Islands): the same pattern on cells
+# grid DFS (Number of Islands)
 def dfs(r, c):
     if r < 0 or c < 0 or r >= R or c >= C or grid[r][c] != '1': return
     grid[r][c] = '#'                     # mark visited in place
     for dr, dc in dirs: dfs(r + dr, c + dc)
+
+# clone graph
+old_to_new = {}
+def clone(node):
+    if node in old_to_new: return old_to_new[node]
+    copy = Node(node.val); old_to_new[node] = copy      # register BEFORE recursing
+    copy.neighbors = [clone(nei) for nei in node.neighbors]
+    return copy
 ```
 - **Start from the border** (Surrounded Regions, Pacific Atlantic): DFS inward from the edge cells to mark what's safe, then handle everything else.
 - **Valid tree:** `len(edges) == n - 1`, and one DFS reaches all n nodes.
 
-### Topological sort 🔴 ⭐ (Course Schedule: dependency and build order)
+### Topological sort 🔴 ⭐
 ```python
 # prerequisites [a, b] means b → a (take b before a)
 adj = {i: [] for i in range(n)}; indeg = [0] * n
@@ -294,7 +436,7 @@ while q:
 return order if len(order) == n else []   # [] → cycle, impossible
 ```
 
-### Union-Find 🟡 (cycles in undirected graphs, Redundant Connection)
+### Union-Find 🟡
 ```python
 parent = list(range(n))
 def find(x):
@@ -307,7 +449,7 @@ def union(a, b):
     parent[ra] = rb; return True
 ```
 
-### Dijkstra 🟡 (weighted shortest path, Network Delay Time)
+### Dijkstra 🟡
 ```python
 dist = {src: 0}; heap = [(0, src)]
 while heap:
@@ -317,14 +459,23 @@ while heap:
         if d + w < dist.get(v, float('inf')):
             dist[v] = d + w; heapq.heappush(heap, (d + w, v))
 ```
-🟢 **Directed cycle via DFS:** keep a `visiting` set for the current path. Reaching a node that's already in `visiting` means a cycle. Topological sort covers the same thing.
 
-🟢 **Bellman-Ford / BFS with a stop limit** (Cheapest Flights Within K Stops).
+**Pitfalls:** a dict keyed by `.value` must be read and written with `.value` everywhere. In undirected DFS cycle checks, skip the `parent` you came from.
 
 ---
 
 ## 9. Heap 🔴
-**Recognize:** "top k", "k-th largest/smallest", "k closest", "merge k sorted".
+
+**Memorize:**
+- 🔴 Size-k heap: a min-heap keeps the k **largest**; negate keys to keep the k **smallest/closest**
+- 🟡 Merge k sorted lists: push `(val, id(node), node)`
+- 🟡 Two heaps for a running median
+- 🟡 Task Scheduler: count frequencies, then use the formula or a max-heap
+- 🟢 Quickselect: O(n) on average for the k-th largest
+
+**Practice (in order):** Kth Largest Element in a Stream → Last Stone Weight → K Closest Points to Origin → Kth Largest Element in an Array → Task Scheduler → Merge K Sorted Lists → Find Median from Data Stream
+
+**Recognize:** "top k", "k-th largest/smallest", "k closest", "merge k sorted", "schedule".
 ```python
 import heapq
 # k largest → min-heap of size k (its top is the k-th largest)
@@ -337,44 +488,76 @@ for x in nums:
 for x, y in points:
     heapq.heappush(heap, (-(x*x + y*y), x, y))
     if len(heap) > k: heapq.heappop(heap)      # evict the farthest
+
+# two heaps (running median)
+lo, hi = [], []                                # lo = max-heap (negated), smaller half
+def add(x):
+    heapq.heappush(lo, -x)
+    heapq.heappush(hi, -heapq.heappop(lo))     # move lo's max to hi
+    if len(hi) > len(lo): heapq.heappush(lo, -heapq.heappop(hi))
+def median():
+    return -lo[0] if len(lo) > len(hi) else (-lo[0] + hi[0]) / 2
+
+# Task Scheduler (formula)
+cnt = Counter(tasks); maxf = max(cnt.values())
+n_max = sum(1 for v in cnt.values() if v == maxf)
+return max(len(tasks), (maxf - 1) * (n + 1) + n_max)
 ```
-**Pitfalls:** Python only has a min-heap, so negate keys to get a max-heap. The heap is the **opposite** of what you keep, because its top is the one you evict. For tied keys, add a tiebreaker like `id(node)`.
 
-🟡 **Merge k sorted lists:** push `(node.val, id(node), node)` for each head, pop the smallest, then push that node's `next`.
-
-🟡 **Two heaps** (running median): keep a max-heap `lo` (negated) for the smaller half and a min-heap `hi` for the larger half. To add `x`: push to `lo`, move `lo`'s max to `hi`, and if `hi` is bigger, move one back. The median is `-lo[0]`, or the average of both tops.
-
-🟢 **Quickselect:** O(n) on average for k-th largest. Mention it as a follow-up to the heap solution.
+**Pitfalls:** Python only has a min-heap, so negate keys to get a max-heap. The heap is the **opposite** of what you keep, because its top is the one you evict. Add a tiebreaker such as `id(node)` when keys can tie.
 
 ---
 
 ## 10. Intervals 🔴
+
+**Memorize:**
+- 🔴 Merge: sort by **start**, then extend the last interval or append a new one
+- 🔴 Meeting Rooms II: sort by start, keep a min-heap of end times ⭐
+- 🟡 Non-overlapping: sort by **end**, keep each interval whose `start >= last_end`
+- 🟡 Insert Interval: before the new one → overlapping (merge into it) → after
+
+**Practice (in order):** Meeting Rooms → Merge Intervals → Insert Interval → Non-overlapping Intervals → Meeting Rooms II
+
 **Recognize:** pairs of `[start, end]` with merge, overlap, rooms, or remove.
 ```python
-# merge: sort by START
+# merge
 intervals.sort(key=lambda x: x[0])
 merged = []
 for s, e in intervals:
     if not merged or s > merged[-1][1]: merged.append([s, e])
     else: merged[-1][1] = max(merged[-1][1], e)
-```
-🟡 **Meeting Rooms II** ⭐ (the minimum number of rooms): sort by start, and keep a min-heap of end times.
-```python
+
+# Meeting Rooms II (the minimum number of rooms)
 intervals.sort(); ends = []
 for s, e in intervals:
     if ends and ends[0] <= s: heapq.heappop(ends)   # reuse a room that's free
     heapq.heappush(ends, e)
 return len(ends)
-```
-🟡 **Non-overlapping** (fewest removals): sort by **end**, and keep each interval whose `start >= last_end`.
 
-🟡 **Insert Interval:** add the intervals that end before the new one, merge the overlapping ones into it, then add the rest.
+# non-overlapping (fewest removals)
+intervals.sort(key=lambda x: x[1])
+end, kept = float('-inf'), 0
+for s, e in intervals:
+    if s >= end: kept += 1; end = e
+return len(intervals) - kept
+```
 
 ---
 
 ## 11. Stack 🔴
-**Recognize:** matching pairs, nesting, "undo", or processing the most recent item first.
+
+**Memorize:**
+- 🔴 Matching pairs (Valid Parentheses)
+- 🟡 Monotonic stack: store **indices**, pop while the current value beats the top
+- 🟡 Min Stack: push `(val, current_min)` pairs
+- 🟡 Nested decode: push `(previous_string, repeat_count)` on `[`, pop on `]`
+- 🟢 Monotonic deque (Sliding Window Maximum)
+
+**Practice (in order):** Valid Parentheses → Min Stack → Evaluate Reverse Polish Notation → Daily Temperatures → Decode String → 🟢 Largest Rectangle in Histogram
+
+**Recognize:** matching pairs, nesting, "undo", "next greater/smaller".
 ```python
+# matching pairs
 pair = {')': '(', ']': '[', '}': '{'}
 stack = []
 for ch in s:
@@ -383,24 +566,39 @@ for ch in s:
         stack.pop()
     else: stack.append(ch)
 return not stack
-```
-🟡 **Monotonic stack** (next greater element, Daily Temperatures): store **indices**, and pop while the current value is greater.
-```python
+
+# monotonic stack (Daily Temperatures)
 res, stack = [0] * len(nums), []
 for i, x in enumerate(nums):
     while stack and x > nums[stack[-1]]:
         j = stack.pop(); res[j] = i - j          # or the value nums[i]
     stack.append(i)
-```
-🟡 **Min Stack:** push `(val, current_min)` pairs, so `getMin` is `stack[-1][1]`.
 
-🟢 **Monotonic deque** (Sliding Window Maximum): keep indices with decreasing values, and pop from the front once an index leaves the window.
+# nested decode (Decode String: "3[a2[c]]" → "accaccacc")
+stack, cur, k = [], "", 0
+for ch in s:
+    if ch.isdigit(): k = k * 10 + int(ch)
+    elif ch == '[': stack.append((cur, k)); cur, k = "", 0
+    elif ch == ']': prev, rep = stack.pop(); cur = prev + cur * rep
+    else: cur += ch
+return cur
+```
 
 ---
 
 ## 12. Backtracking 🔴
-**Recognize:** "generate all" subsets, combinations, permutations, or paths, and Word Search.
+
+**Memorize:**
+- 🔴 Choose → explore → undo, with a `start` index (Subsets, Combinations)
+- 🟡 Permutations: loop over every index with a `used[i]` flag
+- 🟡 Duplicates in the input: sort, then `if i > start and nums[i] == nums[i-1]: continue`
+- 🟡 Grid backtracking (Word Search): mark the cell, recurse, unmark it
+
+**Practice (in order):** Subsets → Combination Sum → Permutations → Subsets II → Combination Sum II → Letter Combinations of a Phone Number → Generate Parentheses → Word Search → 🟢 Palindrome Partitioning → 🟢 N-Queens
+
+**Recognize:** "generate all" subsets, combinations, permutations, or paths.
 ```python
+# subsets / combinations
 res = []
 def backtrack(start, path):
     res.append(path[:])                  # Subsets: every node is an answer
@@ -409,88 +607,145 @@ def backtrack(start, path):
         backtrack(i + 1, path)           # explore (pass i to allow reuse, as in Combination Sum)
         path.pop()                       # undo
 backtrack(0, [])
+
+# permutations
+used = [False] * len(nums)
+def backtrack(path):
+    if len(path) == len(nums): res.append(path[:]); return
+    for i in range(len(nums)):
+        if used[i]: continue
+        used[i] = True; path.append(nums[i])
+        backtrack(path)
+        path.pop(); used[i] = False
 ```
+
 **Pitfalls:** append `path[:]`, a **copy**, never `path`. Every `append` needs a matching `pop`.
-
-🟡 **Permutations:** loop over **every** index, with a `used[i]` flag to skip the ones already in the path.
-
-🟡 **Duplicates in the input** (Subsets II, Combination Sum II): sort first, then `if i > start and nums[i] == nums[i-1]: continue`.
-
-🟡 **Word Search:** mark the cell, recurse in 4 directions, then unmark it.
 
 ---
 
 ## 13. Dynamic Programming 🔴 (1-D) · 🟡 (the rest)
-**Recognize:** "number of ways", or the min/max over a series of choices, where subproblems repeat.
 
-**Steps:** define `dp[i]` in words → write the recurrence → set base cases → loop in the right order.
+**Memorize:**
+- 🔴 Steps: define `dp[i]` in words → recurrence → base cases → loop order
+- 🔴 1-D take or skip (House Robber), counting ways (Climbing Stairs, Decode Ways)
+- 🔴 Top-down memo with `@cache`, often the fastest to write in an interview
+- 🟡 Unbounded choices (Coin Change, Word Break)
+- 🟡 0/1 knapsack, looping the capacity **backwards** (Partition Equal Subset Sum)
+- 🟡 LIS in O(n²)
+- 🟡 Two strings `dp[i][j]` (LCS) and grids (Unique Paths)
+- 🟢 Edit Distance, Maximal Square, LIS in O(n log n)
+
+**Practice (in order):** Climbing Stairs → House Robber → House Robber II → Decode Ways → Coin Change → Word Break → Longest Increasing Subsequence → Partition Equal Subset Sum → Unique Paths → Longest Common Subsequence → 🟢 Edit Distance
+
+**Recognize:** "number of ways", or the min/max over a series of choices, where subproblems repeat.
 ```python
 # take or skip (House Robber)
 prev, curr = 0, 0                         # dp[i-2], dp[i-1]
 for x in nums:
     prev, curr = curr, max(curr, prev + x)
 
-# count ways (Climbing Stairs, Decode Ways)
+# count ways (Climbing Stairs)
 a, b = 1, 1
 for _ in range(2, n + 1): a, b = b, a + b
 
-# top-down memo: often the fastest to write in an interview
+# top-down memo
 from functools import cache
 @cache
 def f(i):
     if i <= 1: return 1
     return f(i - 1) + f(i - 2)
-```
-🟡 **Unbounded choices** (Coin Change; Word Break has the same shape with `any`):
-```python
+
+# unbounded choices (Coin Change)
 dp = [0] + [float('inf')] * amount
 for x in range(1, amount + 1):
     for c in coins:
         if c <= x: dp[x] = min(dp[x], dp[x - c] + 1)
 return dp[amount] if dp[amount] != float('inf') else -1
+
+# 0/1 knapsack (Partition Equal Subset Sum)
+dp = [True] + [False] * target
+for x in nums:
+    for t in range(target, x - 1, -1):
+        dp[t] = dp[t] or dp[t - x]
+
+# LIS, O(n²)
+dp = [1] * len(nums)
+for i in range(len(nums)):
+    for j in range(i):
+        if nums[j] < nums[i]: dp[i] = max(dp[i], dp[j] + 1)
+
+# two strings (LCS)
+dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+for i in range(1, len(a) + 1):
+    for j in range(1, len(b) + 1):
+        dp[i][j] = dp[i-1][j-1] + 1 if a[i-1] == b[j-1] else max(dp[i-1][j], dp[i][j-1])
 ```
-🟡 **0/1 knapsack** (Partition Equal Subset Sum): each item is used once, so loop the capacity **backwards**: `for t in range(target, x - 1, -1): dp[t] = dp[t] or dp[t - x]`.
 
-🟡 **LIS:** `dp[i] = 1 + max(dp[j] for j < i if nums[j] < nums[i])`, which is O(n²).
-
-🟡 **Two strings** (LCS, Edit Distance): `dp[i][j]` covers `a[:i]` and `b[:j]`. If `a[i-1] == b[j-1]`, it's `dp[i-1][j-1] + 1`; otherwise `max(dp[i-1][j], dp[i][j-1])`.
-
-🟡 **Grid** (Unique Paths): `dp[r][c] = dp[r-1][c] + dp[r][c-1]`.
+**Pitfalls:** check the base cases first (`n == 0`, an empty string). House Robber II = run House Robber twice, once without the first house and once without the last.
 
 ---
 
 ## 14. Prefix Sum 🟡
+
+**Memorize:**
+- 🟡 Prefix array: `sum(i..j) = prefix[j+1] - prefix[i]`
+- 🟡 Prefix sum + a hashmap of counts (Subarray Sum Equals K)
+
+**Practice (in order):** Range Sum Query → Subarray Sum Equals K → Continuous Subarray Sum
+
 **Recognize:** range sums, or "subarray sum equals k".
 ```python
-# subarray sum equals k: prefix sum + count of earlier prefix sums
 count, s, seen = 0, 0, {0: 1}
 for x in nums:
     s += x
     count += seen.get(s - k, 0)
     seen[s] = seen.get(s, 0) + 1
 ```
-Range sums: `prefix = [0]`, then append the running total. `sum(i..j) = prefix[j+1] - prefix[i]`.
+
+**Pitfall:** start with `{0: 1}`, so that subarrays starting at index 0 are counted.
 
 ---
 
 ## 15. Greedy 🟡
+
+**Memorize:**
+- 🟡 Kadane (Maximum Subarray)
+- 🟡 Farthest reach (Jump Game); level-by-level jumps (Jump Game II)
+- 🟢 Gas Station: if the total is < 0 there's no answer; otherwise restart from `i + 1` whenever the tank goes negative
+
+**Practice (in order):** Maximum Subarray → Jump Game → Jump Game II → Gas Station → Partition Labels
+
 ```python
-# Kadane (Maximum Subarray)
+# Kadane
 best = cur = nums[0]
 for x in nums[1:]:
     cur = max(x, cur + x); best = max(best, cur)
 
-# Jump Game: track the farthest index you can reach
+# Jump Game
 far = 0
 for i, step in enumerate(nums):
     if i > far: return False
     far = max(far, i + step)
 return True
+
+# Jump Game II (minimum jumps)
+jumps = end = far = 0
+for i in range(len(nums) - 1):
+    far = max(far, i + nums[i])
+    if i == end: jumps += 1; end = far
+return jumps
 ```
 
 ---
 
 ## 16. Trie 🟡
+
+**Memorize:**
+- 🟡 Insert, search, and starts-with by walking `children`
+- 🟢 Wildcard search: DFS over all children at a `.`
+
+**Practice (in order):** Implement Trie → Design Add and Search Words → 🟢 Word Search II
+
 ```python
 class TrieNode:
     def __init__(self): self.children, self.end = {}, False
@@ -511,11 +766,27 @@ def search(root, word, prefix=False):
 ---
 
 ## 17. Matrices 🟡
-- **Rotate 90° clockwise:** transpose (swap `m[i][j]` with `m[j][i]` for `j > i`), then reverse each row.
-- **Spiral:** walk the edges in the order top row → right column → bottom row → left column, shrinking the `top / bottom / left / right` bounds after each one.
-- **Set zeroes:** use the first row and first column as markers, for O(1) space.
+
+**Memorize:**
+- 🟡 Rotate 90° clockwise = transpose, then reverse each row
+- 🟡 Spiral: walk top row → right column → bottom row → left column, shrinking the bounds after each side
+- 🟢 Set Matrix Zeroes: use the first row and first column as markers, for O(1) space
+
+**Practice (in order):** Rotate Image → Spiral Matrix → Set Matrix Zeroes
+
+```python
+# rotate in place
+n = len(m)
+for i in range(n):
+    for j in range(i + 1, n):
+        m[i][j], m[j][i] = m[j][i], m[i][j]
+for row in m: row.reverse()
+```
 
 ---
 
 ## 18. Bit Tricks 🟢
-`x ^ x = 0`, so XOR-ing every number leaves the one that appears once (Single Number). `n & (n - 1)` clears the lowest set bit, which helps count 1-bits.
+
+**Memorize:** `x ^ x = 0`, so XOR-ing every number leaves the one that appears once. `n & (n - 1)` clears the lowest set bit.
+
+**Practice:** Single Number → Number of 1 Bits → Counting Bits → Missing Number
