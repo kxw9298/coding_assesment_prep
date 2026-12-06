@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🔴 Must know · pass values down · Day 3
+# LeetCode 1448: https://leetcode.com/problems/count-good-nodes-in-binary-tree/
 # Run: python practice/06_trees_dfs/1_must_know/02_good_nodes.py    (or python practice/run.py good_nodes)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

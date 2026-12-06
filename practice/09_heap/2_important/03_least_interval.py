@@ -1,4 +1,5 @@
 # 9. Heap · 🟡 Important · count + formula / max-heap · Day 4
+# LeetCode 621: https://leetcode.com/problems/task-scheduler/
 # Run: python practice/09_heap/2_important/03_least_interval.py    (or python practice/run.py least_interval)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

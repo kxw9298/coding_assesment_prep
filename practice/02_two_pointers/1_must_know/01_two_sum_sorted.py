@@ -1,4 +1,5 @@
 # 2. Two Pointers · 🔴 Must know · opposite ends · Day 1
+# LeetCode 167: https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/
 # Run: python practice/02_two_pointers/1_must_know/01_two_sum_sorted.py    (or python practice/run.py two_sum_sorted)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

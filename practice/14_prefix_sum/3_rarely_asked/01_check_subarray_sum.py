@@ -1,4 +1,5 @@
 # 14. Prefix Sum · 🟢 Rarely asked · prefix % k → first index · Day 6
+# LeetCode 523: https://leetcode.com/problems/continuous-subarray-sum/
 # Run: python practice/14_prefix_sum/3_rarely_asked/01_check_subarray_sum.py    (or python practice/run.py check_subarray_sum)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

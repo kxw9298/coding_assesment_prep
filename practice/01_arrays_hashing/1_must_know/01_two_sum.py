@@ -1,4 +1,5 @@
 # 1. Arrays & Hashing · 🔴 Must know · complement lookup · Day 1
+# LeetCode 1: https://leetcode.com/problems/two-sum/
 # Run: python practice/01_arrays_hashing/1_must_know/01_two_sum.py    (or python practice/run.py two_sum)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

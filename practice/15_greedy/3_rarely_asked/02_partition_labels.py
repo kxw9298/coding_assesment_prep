@@ -1,4 +1,5 @@
 # 15. Greedy · 🟢 Rarely asked · last occurrence, cut at end · Day 6
+# LeetCode 763: https://leetcode.com/problems/partition-labels/
 # Run: python practice/15_greedy/3_rarely_asked/02_partition_labels.py    (or python practice/run.py partition_labels)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

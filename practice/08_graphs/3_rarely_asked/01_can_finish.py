@@ -1,4 +1,5 @@
 # 8. Graphs · 🟢 Rarely asked · directed cycle (DFS visiting set) · Day 4
+# LeetCode 207: https://leetcode.com/problems/course-schedule/
 # Run: python practice/08_graphs/3_rarely_asked/01_can_finish.py    (or python practice/run.py can_finish)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

@@ -1,4 +1,5 @@
 # 12. Backtracking · 🟡 Important · build with open/close counts · Day 5
+# LeetCode 22: https://leetcode.com/problems/generate-parentheses/
 # Run: python practice/12_backtracking/2_important/03_generate_parenthesis.py    (or python practice/run.py generate_parenthesis)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

@@ -1,4 +1,5 @@
 # 9. Heap · 🔴 Must know · size-k max-heap (negated keys) · Day 4
+# LeetCode 973: https://leetcode.com/problems/k-closest-points-to-origin/
 # Run: python practice/09_heap/1_must_know/01_k_closest.py    (or python practice/run.py k_closest)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

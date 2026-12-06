@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🟢 Rarely asked · pre-order + '#' for null · Day 3
+# LeetCode 297: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/
 # Run: python practice/06_trees_dfs/3_rarely_asked/01_codec.py    (or python practice/run.py Codec)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

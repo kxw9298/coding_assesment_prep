@@ -1,4 +1,5 @@
 # 4. Binary Search · 🟡 Important · 2D → 1D index (divmod) · Day 2
+# LeetCode 74: https://leetcode.com/problems/search-a-2d-matrix/
 # Run: python practice/04_binary_search/2_important/03_search_matrix.py    (or python practice/run.py search_matrix)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

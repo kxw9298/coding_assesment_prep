@@ -1,4 +1,5 @@
 # 3. Sliding Window · 🔴 Must know · fixed window of size k · Day 1
+# LeetCode 567: https://leetcode.com/problems/permutation-in-string/
 # Run: python practice/03_sliding_window/1_must_know/02_check_inclusion.py    (or python practice/run.py check_inclusion)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

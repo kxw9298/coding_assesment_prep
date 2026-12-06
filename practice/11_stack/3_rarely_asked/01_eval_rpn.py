@@ -1,4 +1,5 @@
 # 11. Stack · 🟢 Rarely asked · operand stack · Day 2
+# LeetCode 150: https://leetcode.com/problems/evaluate-reverse-polish-notation/
 # Run: python practice/11_stack/3_rarely_asked/01_eval_rpn.py    (or python practice/run.py eval_rpn)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

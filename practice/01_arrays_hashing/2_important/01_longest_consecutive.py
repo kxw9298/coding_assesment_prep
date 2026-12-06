@@ -1,4 +1,5 @@
 # 1. Arrays & Hashing · 🟡 Important · set, count from run start · Day 1
+# LeetCode 128: https://leetcode.com/problems/longest-consecutive-sequence/
 # Run: python practice/01_arrays_hashing/2_important/01_longest_consecutive.py    (or python practice/run.py longest_consecutive)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

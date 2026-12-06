@@ -1,4 +1,5 @@
 # 10. Intervals · 🟡 Important · sort by end, keep greedily · Day 4
+# LeetCode 435: https://leetcode.com/problems/non-overlapping-intervals/
 # Run: python practice/10_intervals/2_important/01_erase_overlap_intervals.py    (or python practice/run.py erase_overlap_intervals)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

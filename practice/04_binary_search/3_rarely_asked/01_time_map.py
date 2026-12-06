@@ -1,4 +1,5 @@
 # 4. Binary Search · 🟢 Rarely asked · bisect on timestamps · Day 2
+# LeetCode 981: https://leetcode.com/problems/time-based-key-value-store/
 # Run: python practice/04_binary_search/3_rarely_asked/01_time_map.py    (or python practice/run.py TimeMap)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

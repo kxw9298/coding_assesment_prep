@@ -1,4 +1,5 @@
 # 5. Linked List · 🟡 Important · gap of n (fast starts ahead) · Day 2
+# LeetCode 19: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
 # Run: python practice/05_linked_list/2_important/01_remove_nth_from_end.py    (or python practice/run.py remove_nth_from_end)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

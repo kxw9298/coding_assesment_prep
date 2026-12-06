@@ -1,4 +1,5 @@
 # 4. Binary Search · 🔴 Must know · exact target · Day 2
+# LeetCode 704: https://leetcode.com/problems/binary-search/
 # Run: python practice/04_binary_search/1_must_know/01_binary_search.py    (or python practice/run.py binary_search)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

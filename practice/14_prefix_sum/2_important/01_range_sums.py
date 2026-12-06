@@ -1,4 +1,5 @@
 # 14. Prefix Sum · 🟡 Important · prefix array · Day 6
+# LeetCode 303: https://leetcode.com/problems/range-sum-query-immutable/
 # Run: python practice/14_prefix_sum/2_important/01_range_sums.py    (or python practice/run.py range_sums)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

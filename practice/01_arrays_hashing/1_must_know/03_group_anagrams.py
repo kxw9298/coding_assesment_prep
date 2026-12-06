@@ -1,4 +1,5 @@
 # 1. Arrays & Hashing · 🔴 Must know · group by canonical key · Day 1
+# LeetCode 49: https://leetcode.com/problems/group-anagrams/
 # Run: python practice/01_arrays_hashing/1_must_know/03_group_anagrams.py    (or python practice/run.py group_anagrams)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

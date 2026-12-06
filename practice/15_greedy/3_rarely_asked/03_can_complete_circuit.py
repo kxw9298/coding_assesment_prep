@@ -1,4 +1,5 @@
 # 15. Greedy · 🟢 Rarely asked · total check + reset start · Day 6
+# LeetCode 134: https://leetcode.com/problems/gas-station/
 # Run: python practice/15_greedy/3_rarely_asked/03_can_complete_circuit.py    (or python practice/run.py can_complete_circuit)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

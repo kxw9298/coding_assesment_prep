@@ -1,4 +1,5 @@
 # 10. Intervals · 🔴 Must know · sort by start, merge · Day 4
+# LeetCode 56: https://leetcode.com/problems/merge-intervals/
 # Run: python practice/10_intervals/1_must_know/01_merge_intervals.py    (or python practice/run.py merge_intervals)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

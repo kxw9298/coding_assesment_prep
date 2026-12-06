@@ -1,4 +1,5 @@
 # 4. Binary Search · 🟡 Important · rotated minimum · Day 2
+# LeetCode 153: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
 # Run: python practice/04_binary_search/2_important/02_find_min_rotated.py    (or python practice/run.py find_min_rotated)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

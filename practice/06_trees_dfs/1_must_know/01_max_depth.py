@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🔴 Must know · return values · Day 3
+# LeetCode 104: https://leetcode.com/problems/maximum-depth-of-binary-tree/
 # Run: python practice/06_trees_dfs/1_must_know/01_max_depth.py    (or python practice/run.py max_depth)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

@@ -1,4 +1,5 @@
 # 7. BFS · 🔴 Must know · multi-source grid BFS · Day 3
+# LeetCode 994: https://leetcode.com/problems/rotting-oranges/
 # Run: python practice/07_bfs/1_must_know/02_oranges_rotting.py    (or python practice/run.py oranges_rotting)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

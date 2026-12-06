@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🟡 Important · BST: in-order is sorted · Day 3
+# LeetCode 230: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
 # Run: python practice/06_trees_dfs/2_important/03_kth_smallest.py    (or python practice/run.py kth_smallest)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

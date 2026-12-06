@@ -1,4 +1,5 @@
 # 4. Binary Search · 🟢 Rarely asked · lower bound (bisect_left) · Day 2
+# LeetCode 35: https://leetcode.com/problems/search-insert-position/
 # Run: python practice/04_binary_search/3_rarely_asked/02_search_insert.py    (or python practice/run.py search_insert)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

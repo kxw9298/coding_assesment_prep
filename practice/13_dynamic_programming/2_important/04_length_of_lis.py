@@ -1,4 +1,5 @@
 # 13. Dynamic Programming · 🟡 Important · LIS O(n²) · Day 5
+# LeetCode 300: https://leetcode.com/problems/longest-increasing-subsequence/
 # Run: python practice/13_dynamic_programming/2_important/04_length_of_lis.py    (or python practice/run.py length_of_lis)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

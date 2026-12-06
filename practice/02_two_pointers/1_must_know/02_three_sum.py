@@ -1,4 +1,5 @@
 # 2. Two Pointers · 🔴 Must know · sort + fix i + two pointers · Day 1
+# LeetCode 15: https://leetcode.com/problems/3sum/
 # Run: python practice/02_two_pointers/1_must_know/02_three_sum.py    (or python practice/run.py three_sum)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

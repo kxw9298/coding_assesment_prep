@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🟡 Important · return height or -1 (unbalanced) · Day 3
+# LeetCode 110: https://leetcode.com/problems/balanced-binary-tree/
 # Run: python practice/06_trees_dfs/2_important/01_is_balanced.py    (or python practice/run.py is_balanced)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

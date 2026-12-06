@@ -1,4 +1,5 @@
 # 1. Arrays & Hashing · 🟡 Important · prefix × suffix products · Day 1
+# LeetCode 238: https://leetcode.com/problems/product-of-array-except-self/
 # Run: python practice/01_arrays_hashing/2_important/02_product_except_self.py    (or python practice/run.py product_except_self)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

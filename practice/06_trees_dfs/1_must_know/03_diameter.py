@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🔴 Must know · global variable · Day 3
+# LeetCode 543: https://leetcode.com/problems/diameter-of-binary-tree/
 # Run: python practice/06_trees_dfs/1_must_know/03_diameter.py    (or python practice/run.py diameter)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

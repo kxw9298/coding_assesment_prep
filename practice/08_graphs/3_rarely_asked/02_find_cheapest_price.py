@@ -1,4 +1,5 @@
 # 8. Graphs · 🟢 Rarely asked · Bellman-Ford / BFS with k stops · Day 4
+# LeetCode 787: https://leetcode.com/problems/cheapest-flights-within-k-stops/
 # Run: python practice/08_graphs/3_rarely_asked/02_find_cheapest_price.py    (or python practice/run.py find_cheapest_price)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

@@ -1,4 +1,5 @@
 # 4. Binary Search · 🟡 Important · rotated: one half is sorted · Day 2
+# LeetCode 33: https://leetcode.com/problems/search-in-rotated-sorted-array/
 # Run: python practice/04_binary_search/2_important/01_search_rotated.py    (or python practice/run.py search_rotated)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

@@ -1,4 +1,5 @@
 # 3. Sliding Window · 🟡 Important · window − max_freq > k · Day 1
+# LeetCode 424: https://leetcode.com/problems/longest-repeating-character-replacement/
 # Run: python practice/03_sliding_window/2_important/02_character_replacement.py    (or python practice/run.py character_replacement)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

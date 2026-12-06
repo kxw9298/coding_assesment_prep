@@ -1,4 +1,5 @@
 # 11. Stack · 🟡 Important · stack of (prev_string, count) · Day 2
+# LeetCode 394: https://leetcode.com/problems/decode-string/
 # Run: python practice/11_stack/2_important/03_decode_string.py    (or python practice/run.py decode_string)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

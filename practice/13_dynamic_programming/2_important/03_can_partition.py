@@ -1,4 +1,5 @@
 # 13. Dynamic Programming · 🟡 Important · 0/1 knapsack (capacity backwards) · Day 5
+# LeetCode 416: https://leetcode.com/problems/partition-equal-subset-sum/
 # Run: python practice/13_dynamic_programming/2_important/03_can_partition.py    (or python practice/run.py can_partition)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

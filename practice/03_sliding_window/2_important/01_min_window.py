@@ -1,4 +1,5 @@
 # 3. Sliding Window · 🟡 Important · variable window: shortest · Day 1
+# LeetCode 76: https://leetcode.com/problems/minimum-window-substring/
 # Run: python practice/03_sliding_window/2_important/01_min_window.py    (or python practice/run.py min_window)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

@@ -1,4 +1,5 @@
 # 13. Dynamic Programming · 🟡 Important · two strings dp[i][j] · Day 5
+# LeetCode 1143: https://leetcode.com/problems/longest-common-subsequence/
 # Run: python practice/13_dynamic_programming/2_important/05_longest_common_subsequence.py    (or python practice/run.py longest_common_subsequence)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

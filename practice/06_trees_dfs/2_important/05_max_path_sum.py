@@ -1,4 +1,5 @@
 # 6. Trees: DFS · 🟡 Important · global variable + max(0, child) · Day 3
+# LeetCode 124: https://leetcode.com/problems/binary-tree-maximum-path-sum/
 # Run: python practice/06_trees_dfs/2_important/05_max_path_sum.py    (or python practice/run.py max_path_sum)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

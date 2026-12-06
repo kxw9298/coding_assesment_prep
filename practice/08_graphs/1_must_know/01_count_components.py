@@ -1,4 +1,5 @@
 # 8. Graphs · 🔴 Must know · adjacency list + DFS + components · Day 4
+# LeetCode 323: https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/  (Premium · free version: https://neetcode.io/problems/count-connected-components)
 # Run: python practice/08_graphs/1_must_know/01_count_components.py    (or python practice/run.py count_components)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

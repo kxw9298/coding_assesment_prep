@@ -1,4 +1,5 @@
 # 1. Arrays & Hashing · 🔴 Must know · Counter + top k · Day 1
+# LeetCode 347: https://leetcode.com/problems/top-k-frequent-elements/
 # Run: python practice/01_arrays_hashing/1_must_know/02_top_k_frequent.py    (or python practice/run.py top_k_frequent)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

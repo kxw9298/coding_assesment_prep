@@ -1,4 +1,5 @@
 # 18. Bit Tricks · 🟢 Rarely asked · n & (n - 1) / bits[i >> 1] · Day 6
+# LeetCode 338: https://leetcode.com/problems/counting-bits/
 # Run: python practice/18_bit_tricks/3_rarely_asked/02_count_bits.py    (or python practice/run.py count_bits)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

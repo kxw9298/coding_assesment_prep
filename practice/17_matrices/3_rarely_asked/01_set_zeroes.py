@@ -1,4 +1,5 @@
 # 17. Matrices · 🟢 Rarely asked · first row/column as markers · Day 6
+# LeetCode 73: https://leetcode.com/problems/set-matrix-zeroes/
 # Run: python practice/17_matrices/3_rarely_asked/01_set_zeroes.py    (or python practice/run.py set_zeroes)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

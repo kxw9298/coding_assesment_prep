@@ -1,4 +1,5 @@
 # 10. Intervals · 🔴 Must know · min-heap of end times ⭐ · Day 4
+# LeetCode 253: https://leetcode.com/problems/meeting-rooms-ii/  (Premium · free version: https://neetcode.io/problems/meeting-schedule-ii)
 # Run: python practice/10_intervals/1_must_know/02_min_meeting_rooms.py    (or python practice/run.py min_meeting_rooms)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

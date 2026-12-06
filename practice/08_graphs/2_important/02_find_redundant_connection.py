@@ -1,4 +1,5 @@
 # 8. Graphs · 🟡 Important · union-find · Day 4
+# LeetCode 684: https://leetcode.com/problems/redundant-connection/
 # Run: python practice/08_graphs/2_important/02_find_redundant_connection.py    (or python practice/run.py find_redundant_connection)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)

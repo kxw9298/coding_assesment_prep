@@ -1,4 +1,5 @@
 # 5. Linked List · 🔴 Must know · hashmap + doubly linked list ⭐ · Day 2
+# LeetCode 146: https://leetcode.com/problems/lru-cache/
 # Run: python practice/05_linked_list/1_must_know/04_lru_cache.py    (or python practice/run.py LRUCache)
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from common import *  # noqa: F401,F403  (ListNode, TreeNode, build_list, C, run_cases, …)
