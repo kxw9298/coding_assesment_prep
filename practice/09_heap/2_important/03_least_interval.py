@@ -14,7 +14,7 @@ def test_least_interval(f):
                   C(list("ACABDB"), 1, out=6)])
 
 
-TEMPLATE = "count + formula / max-heap"
+TEMPLATE = "max-heap + cooldown queue (formula shortcut)"
 ENTRY = "least_interval"
 
 if __name__ == "__main__":

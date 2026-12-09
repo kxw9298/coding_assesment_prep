@@ -513,7 +513,7 @@ while heap:
 - 🔴 Size-k heap: a min-heap keeps the k **largest**; negate keys to keep the k **smallest/closest**
 - 🟡 Merge k sorted lists: push `(val, id(node), node)`
 - 🟡 Two heaps for a running median
-- 🟡 Task Scheduler: count frequencies, then use the formula or a max-heap
+- 🟡 Task Scheduler: a max-heap of remaining counts plus a cooldown queue; the formula is the shortcut
 - 🟢 Quickselect: O(n) on average for the k-th largest
 
 **Practice:**
@@ -543,13 +543,31 @@ def add(x):
 def median():
     return -lo[0] if len(lo) > len(hi) else (-lo[0] + hi[0]) / 2
 
-# Task Scheduler (formula)
+# Task Scheduler: max-heap of remaining counts + cooldown queue
+from collections import Counter, deque
+heap = [-c for c in Counter(tasks).values()]   # most runs left on top
+heapq.heapify(heap)
+cooldown = deque()                             # (negated count left, time it's free again)
+time = 0
+while heap or cooldown:
+    time += 1
+    if heap:
+        c = heapq.heappop(heap) + 1            # run the most frequent task (+1 → one fewer left)
+        if c:
+            cooldown.append((c, time + n))     # still has runs → rest for n units
+    if cooldown and cooldown[0][1] == time:    # its cooldown is over → available again
+        heapq.heappush(heap, cooldown.popleft()[0])
+return time
+```
+
+**Task Scheduler shortcut (the formula):** the most frequent task sets the shape: `maxf − 1` full rows of width `n + 1`, plus a last row holding the `n_max` tasks that tie for the top count. If there are more tasks than that frame holds, there's no idle time, and the answer is just the task count.
+```python
 cnt = Counter(tasks); maxf = max(cnt.values())
 n_max = sum(1 for v in cnt.values() if v == maxf)
 return max(len(tasks), (maxf - 1) * (n + 1) + n_max)
 ```
 
-**Pitfalls:** Python only has a min-heap, so negate keys to get a max-heap. The heap is the **opposite** of what you keep, because its top is the one you evict. Add a tiebreaker such as `id(node)` when keys can tie.
+**Pitfalls:** Python only has a min-heap, so negate keys to get a max-heap. The heap is the **opposite** of what you keep, because its top is the one you evict. Add a tiebreaker such as `id(node)` when keys can tie. In Task Scheduler, the counts are negative, so `+ 1` means one fewer run is left.
 
 ---
 
