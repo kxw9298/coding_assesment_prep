@@ -605,7 +605,19 @@ end, kept = float('-inf'), 0
 for s, e in intervals:
     if s >= end: kept += 1; end = e
 return len(intervals) - kept
+
+# Insert Interval (input already sorted): three phases, one index
+res, i, n = [], 0, len(intervals)
+while i < n and intervals[i][1] < new[0]:      # 1. ends before new starts → keep as is
+    res.append(intervals[i]); i += 1
+while i < n and intervals[i][0] <= new[1]:     # 2. overlaps → grow new to cover it
+    new = [min(new[0], intervals[i][0]), max(new[1], intervals[i][1])]; i += 1
+res.append(new)                                #    append the merged interval once
+res.extend(intervals[i:])                      # 3. everything after
+return res
 ```
+
+**Pitfalls:** check whether **touching** intervals (one ends where the next starts) count as overlapping, because it differs by problem. Merge Intervals and Insert Interval **merge** them (`<=`). Non-overlapping Intervals and Meeting Rooms treat them as **no conflict** (`s >= end`, `ends[0] <= s`).
 
 ---
 
